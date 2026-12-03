@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button"
 import { Menu, X, Home, User, Briefcase, Code, Compass, Mail, Languages, BookOpen } from "lucide-react"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { BrandLogo } from "@/components/brand-logo"
+import { ModeSwitch } from "@/components/mode-switch"
 import type { Dictionary, Locale } from "@/lib/i18n/dictionaries"
 
 export function Navigation({ locale, dict }: { locale: Locale; dict: Dictionary }) {
@@ -99,7 +100,7 @@ export function Navigation({ locale, dict }: { locale: Locale; dict: Dictionary 
           <BrandLogo variant="simbolo" className="h-9 w-auto" />
         </Link>
         <nav className="relative flex items-center justify-center h-full">
-          <div className="flex items-center space-x-6 px-6 py-3">
+          <div className="flex items-center gap-5 px-6 py-3 xl:gap-6">
             {navItems.map((item) => (
               <a
                 key={item.label}
@@ -107,7 +108,8 @@ export function Navigation({ locale, dict }: { locale: Locale; dict: Dictionary 
                 onClick={(e) => handleNavClick(e, item.href)}
                 className="flex items-center space-x-2 text-sm font-medium text-muted-foreground hover:text-primary transition-colors"
               >
-                <item.icon className="h-4 w-4" />
+                {/* Sin iconos por debajo de xl: así cabe el interruptor de vista */}
+                <item.icon className="hidden h-4 w-4 xl:block" />
                 <span>{item.label}</span>
               </a>
             ))}
@@ -121,6 +123,7 @@ export function Navigation({ locale, dict }: { locale: Locale; dict: Dictionary 
               {otherLocaleLabel}
             </Link>
             <ThemeToggle />
+            <ModeSwitch locale={locale} active="engineering" />
           </div>
         </nav>
       </div>
@@ -130,6 +133,7 @@ export function Navigation({ locale, dict }: { locale: Locale; dict: Dictionary 
         <div className="fixed inset-0 z-[90] md:hidden">
           <div className="absolute inset-0 bg-background/95 backdrop-blur-md" onClick={() => setIsOpen(false)} />
           <nav className="absolute top-24 right-6 left-6 bg-card/95 backdrop-blur-lg border-2 border-primary/50 rounded-2xl p-6 shadow-2xl shadow-primary/20">
+            <ModeSwitch locale={locale} active="engineering" className="mb-4" />
             <div className="flex flex-col space-y-4">
               {navItems.map((item) => (
                 <a

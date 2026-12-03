@@ -1,7 +1,8 @@
 "use client"
 
 import { useState } from "react"
-import { ArrowUpRight, FileText, ImageIcon } from "lucide-react"
+import Link from "next/link"
+import { ArrowRight, ArrowUpRight, FileText, GraduationCap, ImageIcon } from "lucide-react"
 import { BubbleCard } from "@/components/bubble-card"
 import { Badge } from "@/components/ui/badge"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog"
@@ -51,9 +52,21 @@ export function ResearchSection({
   return (
     <section id="research-projects" className="py-20 px-6">
       <div className="max-w-6xl mx-auto">
-        <h2 className="text-3xl md:text-4xl font-bold text-center mb-16 floating-element bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+        <h2 className="text-3xl md:text-4xl font-bold text-center mb-4 floating-element bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
           {section.title}
         </h2>
+        {/* Puerta a la vista académica: publicaciones, citas y trayectoria */}
+        <p className="mb-14 text-center">
+          <Link
+            href={locale === "es" ? "/es/research" : "/research"}
+            data-track="research:academic-profile"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground underline-offset-4 transition-colors hover:text-primary hover:underline"
+          >
+            <GraduationCap className="h-4 w-4" />
+            {dict.projects.academicProfile}
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        </p>
 
         {/* Lista horizontal, a propósito distinta del mosaico de proyectos: aquí pesan
             dónde y cuándo se hizo y lo publicado, no la captura */}

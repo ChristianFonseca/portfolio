@@ -1356,7 +1356,7 @@
             {
               "role": "Senior MLOps Engineer",
               "org": "Entel",
-              "period": "May 2025 - Present",
+              "period": "October 2025 - Present",
               "current": true,
               "bullets": [
                 "Led the Guardian Agents squad, overseeing availability and operational health of ML models across AWS and OCI.",
@@ -1378,8 +1378,8 @@
             {
               "role": "AIOps Specialist",
               "org": "Baufest",
-              "period": "May 2025 - Present",
-              "current": true,
+              "period": "May 2025 - October 2025",
+              "current": false,
               "bullets": [
                 "Built AI chatbots for instant documentation retrieval and error analysis, reducing search and debugging time to seconds.",
                 "Automated Boomi documentation generation, standardizing integration artifacts and accelerating knowledge delivery.",
@@ -1526,7 +1526,7 @@
             {
               "role": "Ingeniero Senior de MLOps",
               "org": "Entel",
-              "period": "Mayo 2025 - Presente",
+              "period": "Octubre 2025 - Presente",
               "current": true,
               "bullets": [
                 "Lideré el squad Guardian Agents, a cargo de la disponibilidad y la salud operativa de los modelos de ML en AWS y OCI.",
@@ -1548,8 +1548,8 @@
             {
               "role": "Especialista en AIOps",
               "org": "Baufest",
-              "period": "Mayo 2025 - Presente",
-              "current": true,
+              "period": "Mayo 2025 - Octubre 2025",
+              "current": false,
               "bullets": [
                 "Construí chatbots de IA para la consulta instantánea de documentación y el análisis de errores, reduciendo el tiempo de búsqueda y depuración a segundos.",
                 "Automaticé la generación de documentación de Boomi, estandarizando los artefactos de integración y acelerando la entrega de conocimiento.",
@@ -1798,11 +1798,11 @@
             {
               "role": "Professor",
               "org": "BPC Business School - La Molina National Agrarian University (UNALM)",
-              "period": "November 2020 - Present",
-              "current": true,
+              "period": "November 2020 - June 2026",
+              "current": false,
               "bullets": [
-                "Directed and taught over 10 Advanced Analytics Specialization programs, developing all course materials.",
-                "Successfully trained more than 100 professionals from diverse industries in data analytics and Big Data concepts.",
+                "Directed and taught 20+ specialization programs in advanced analytics and AI, developing all course materials.",
+                "Trained 200+ professionals from diverse industries in data analytics, Big Data, and AI.",
                 "Provided personalized, in-depth feedback to guide professionals in advancing their unique analytical projects.",
                 "Delivered specializations in Big Data & Analytics, Data Science for Business and AI for Business."
               ],
@@ -1819,8 +1819,8 @@
             {
               "role": "Professor",
               "org": "Data Mining Consulting (DMC)",
-              "period": "October 2021 - Present",
-              "current": true,
+              "period": "October 2021 - March 2026",
+              "current": false,
               "bullets": [
                 "Authored and instructed over 20 advanced analytics programs, creating all original course material for each edition.",
                 "Established the institutional baseline for supporting and reviewing MLOps tests and cloud deployment projects.",
@@ -1940,11 +1940,11 @@
             {
               "role": "Profesor",
               "org": "BPC Business School - La Molina National Agrarian University (UNALM)",
-              "period": "Noviembre 2020 - Presente",
-              "current": true,
+              "period": "Noviembre 2020 - Junio 2026",
+              "current": false,
               "bullets": [
-                "Dirigí e impartí más de 10 programas de Especialización en Analítica Avanzada, desarrollando todos los materiales de los cursos.",
-                "Capacité con éxito a más de 100 profesionales de diversas industrias en analítica de datos y conceptos de Big Data.",
+                "Dirigí e impartí más de 20 programas de especialización en analítica avanzada e IA, desarrollando todos los materiales de los cursos.",
+                "Capacité a más de 200 profesionales de diversas industrias en analítica de datos, Big Data e IA.",
                 "Brindé retroalimentación personalizada y detallada para guiar a los profesionales en el avance de sus propios proyectos analíticos.",
                 "Impartí especializaciones en Big Data & Analytics, Data Science for Business y AI for Business."
               ],
@@ -1961,8 +1961,8 @@
             {
               "role": "Profesor",
               "org": "Data Mining Consulting (DMC)",
-              "period": "Octubre 2021 - Presente",
-              "current": true,
+              "period": "Octubre 2021 - Marzo 2026",
+              "current": false,
               "bullets": [
                 "Diseñé e impartí más de 20 programas de analítica avanzada, creando todo el material original de cada edición.",
                 "Establecí la línea base institucional para el soporte y la revisión de pruebas de MLOps y proyectos de despliegue en la nube.",
@@ -2137,6 +2137,584 @@
                 "Klipsum",
                 "Syn"
               ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "slug": "academic-profile",
+      "kind": "academic-profile",
+      "title": "Academic profile",
+      "title_es": "Perfil académico",
+      "position": 100,
+      "visible": true,
+      "data": {
+        "en": {
+          "name": "Christian Fonseca Rodriguez",
+          "authorName": "Christian Fonseca",
+          "position": "Independent researcher",
+          "affiliation": "",
+          "place": "Lima, Peru",
+          "bio": "I work on machine learning for brain signals and medical images. My research started at UTEC, building P300 brain–computer interfaces for post-stroke patients with fuzzy and kernel methods, published at IEEE FUZZ-IEEE and IEEE SMC, after undergraduate work on exploration robots for underground mines at UNI.\n\nI'm now building NeuroVision, a workspace for reproducible 3D segmentation of brain MRI and CT. In industry, I take machine learning and LLM systems to production.",
+          "interests": [
+            "Brain–computer interfaces",
+            "EEG signal processing",
+            "Medical image segmentation",
+            "Deep learning",
+            "Fuzzy systems & evolutionary computation"
+          ],
+          "links": [
+            {
+              "label": "Email",
+              "url": "mailto:christian.fonseca.r@gmail.com"
+            },
+            {
+              "label": "CV",
+              "url": "/cv-research.pdf"
+            },
+            {
+              "label": "Google Scholar",
+              "url": "https://scholar.google.com/citations?user=95NzphUAAAAJ&hl=en"
+            },
+            {
+              "label": "GitHub",
+              "url": "https://github.com/christianfonseca"
+            },
+            {
+              "label": "LinkedIn",
+              "url": "https://linkedin.com/in/christian-fonseca-rodriguez"
+            }
+          ]
+        },
+        "es": {
+          "name": "Christian Fonseca Rodriguez",
+          "authorName": "Christian Fonseca",
+          "position": "Investigador independiente",
+          "affiliation": "",
+          "place": "Lima, Perú",
+          "bio": "Trabajo en aprendizaje automático para señales cerebrales e imágenes médicas. Empecé a investigar en UTEC, con interfaces cerebro-computadora P300 para pacientes post-ACV basadas en métodos difusos y de kernel, publicadas en IEEE FUZZ-IEEE e IEEE SMC, después de una investigación de pregrado sobre robots de exploración para minas subterráneas en la UNI.\n\nHoy construyo NeuroVision, un entorno para la segmentación 3D reproducible de resonancias y tomografías cerebrales. En la industria llevo sistemas de machine learning y LLMs a producción.",
+          "interests": [
+            "Interfaces cerebro-computadora",
+            "Procesamiento de señales EEG",
+            "Segmentación de imágenes médicas",
+            "Deep learning",
+            "Sistemas difusos y computación evolutiva"
+          ],
+          "links": [
+            {
+              "label": "Email",
+              "url": "mailto:christian.fonseca.r@gmail.com"
+            },
+            {
+              "label": "CV",
+              "url": "/cv-research.pdf"
+            },
+            {
+              "label": "Google Scholar",
+              "url": "https://scholar.google.com/citations?user=95NzphUAAAAJ&hl=en"
+            },
+            {
+              "label": "GitHub",
+              "url": "https://github.com/christianfonseca"
+            },
+            {
+              "label": "LinkedIn",
+              "url": "https://linkedin.com/in/christian-fonseca-rodriguez"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "slug": "publications",
+      "kind": "publications",
+      "title": "Publications",
+      "title_es": "Publicaciones",
+      "position": 101,
+      "visible": true,
+      "data": {
+        "en": {
+          "items": [
+            {
+              "key": "achanccaray2018fuzzy",
+              "title": "A Fuzzy Genetic Algorithm for Optimal Spatial Filter Selection for P300-Based Brain Computer Interfaces",
+              "authors": [
+                "David Achanccaray",
+                "Christian Flores",
+                "Christian Fonseca",
+                "Javier Andreu-Perez"
+              ],
+              "kind": "conference",
+              "venue": "2018 IEEE International Conference on Fuzzy Systems (FUZZ-IEEE)",
+              "short": "FUZZ-IEEE",
+              "year": "2018",
+              "month": "7",
+              "place": "Rio de Janeiro, Brazil",
+              "pages": "1–6",
+              "publisher": "IEEE",
+              "doi": "10.1109/FUZZ-IEEE.2018.8491676",
+              "pdf": "",
+              "citations": "6",
+              "selected": false,
+              "tldr": "A genetic algorithm guided by a fuzzy inference system chooses the spatial filters of a P300 BCI, reaching over 90% accuracy and over 8 bits/min in most cases, for healthy participants and post-stroke patients.",
+              "abstract": "A fuzzy genetic algorithm to optimize spatial filter selection can improve the performance of P300-based brain computer interfaces (BCI); genetic algorithm searches an optimal configuration supported by a fuzzy inference system, it would reduce the error calculated during a 4 fold crossvalidation. The performance is measured through the accuracy and the bit rate, 4 methods based on fuzzy logic and Bayesian linear discriminant analysis are considered for the performance comparison. This proposed method has obtained significant results for healthy persons and post stroke patients, accuracies above 90% and bit rates greater than 8 bits/min for the most of cases evaluated in a P300-based BCI using the Hoffman approach.",
+              "bibtex": "@inproceedings{achanccaray2018fuzzy,\n  title     = {A Fuzzy Genetic Algorithm for Optimal Spatial Filter Selection for P300-Based Brain Computer Interfaces},\n  author    = {Achanccaray, David and Flores, Christian and Fonseca, Christian and Andreu-Perez, Javier},\n  booktitle = {2018 IEEE International Conference on Fuzzy Systems (FUZZ-IEEE)},\n  pages     = {1--6},\n  year      = {2018},\n  publisher = {IEEE},\n  doi       = {10.1109/FUZZ-IEEE.2018.8491676}\n}",
+              "image": "",
+              "schematic": "montage",
+              "project": "UTEC"
+            },
+            {
+              "key": "flores2018performance",
+              "title": "Performance Evaluation of a P300 Brain-Computer Interface Using a Kernel Extreme Learning Machine Classifier",
+              "authors": [
+                "Christian Flores",
+                "Christian Fonseca",
+                "David Achanccaray",
+                "Javier Andreu-Perez"
+              ],
+              "kind": "conference",
+              "venue": "2018 IEEE International Conference on Systems, Man, and Cybernetics (SMC)",
+              "short": "IEEE SMC",
+              "year": "2018",
+              "month": "10",
+              "place": "Miyazaki, Japan",
+              "pages": "3715–3719",
+              "publisher": "IEEE",
+              "doi": "10.1109/SMC.2018.00629",
+              "pdf": "",
+              "citations": "7",
+              "selected": false,
+              "tldr": "A Kernel Extreme Learning Machine classifies the P300 wave of healthy and post-stroke subjects, reaching 100% accuracy by block and 18.38 bits/min, ahead of the other classifiers compared.",
+              "abstract": "In this work, we present the use of Kernel Extreme Learning Machine (Kernel ELM) on electroencephalography EEG brain signals in order to classify the P300 wave during the subject development an oddball paradigm. Also, we propose a selection criteria in order to improve the classification accuracy. In this study, the brain signals of healthy and disabled subjects which suffered a stroke were recorded, analyzed and classified. The results reported that the best classification accuracy and average bitrate were 100% using target by block evaluation and 18.38 bits per minute, respectively. These results are compared to various machine learning algorithms so that our results outperformed them.",
+              "bibtex": "@inproceedings{flores2018performance,\n  title     = {Performance Evaluation of a P300 Brain-Computer Interface Using a Kernel Extreme Learning Machine Classifier},\n  author    = {Flores, Christian and Fonseca, Christian and Achanccaray, David and Andreu-Perez, Javier},\n  booktitle = {2018 IEEE International Conference on Systems, Man, and Cybernetics (SMC)},\n  pages     = {3715--3719},\n  year      = {2018},\n  publisher = {IEEE},\n  doi       = {10.1109/SMC.2018.00629}\n}",
+              "image": "",
+              "schematic": "erp",
+              "project": "UTEC"
+            },
+            {
+              "key": "achanccaray2017p300",
+              "title": "A P300-Based Brain Computer Interface for Smart Home Interaction through an ANFIS Ensemble",
+              "authors": [
+                "David Achanccaray",
+                "Christian Flores",
+                "Christian Fonseca",
+                "Javier Andreu-Perez"
+              ],
+              "kind": "conference",
+              "venue": "2017 IEEE International Conference on Fuzzy Systems (FUZZ-IEEE)",
+              "short": "FUZZ-IEEE",
+              "year": "2017",
+              "month": "7",
+              "place": "Naples, Italy",
+              "pages": "1–5",
+              "publisher": "IEEE",
+              "doi": "10.1109/FUZZ-IEEE.2017.8015770",
+              "pdf": "https://repository.essex.ac.uk/30090/1/manuscript_P300_anfis_smart_home.PDF",
+              "citations": "36",
+              "selected": true,
+              "tldr": "A voting ensemble of ANFIS classifiers detects the P300 wave in a single trial from four EEG channels, with over 75% average accuracy for both healthy participants and post-stroke patients.",
+              "abstract": "Adaptive neuro fuzzy Inference systems (ANFIS) has been applied in brain computer interfaces (BCI) in different ways such as mapping of P300 or fusing information from EEG channels and it has reached high classification accuracy. This work proposes a combination of ANFIS classifiers by voting for a single-trial detection of a P300 wave in a BCI, using four channels; five healthy subjects and three post-stroke patients have participated in this study, each participant performs 4 BCI sessions, crossvalidation is applied to evaluate the classifier performance. The results of average accuracy were greater than 75% for all subjects, similar results were gotten for healthy subjects and post-stroke patients, but the better classifiers for each subject have achieved accuracies greater than 80%.",
+              "bibtex": "@inproceedings{achanccaray2017p300,\n  title     = {A P300-Based Brain Computer Interface for Smart Home Interaction through an ANFIS Ensemble},\n  author    = {Achanccaray, David and Flores, Christian and Fonseca, Christian and Andreu-Perez, Javier},\n  booktitle = {2017 IEEE International Conference on Fuzzy Systems (FUZZ-IEEE)},\n  pages     = {1--5},\n  year      = {2017},\n  publisher = {IEEE},\n  doi       = {10.1109/FUZZ-IEEE.2017.8015770}\n}",
+              "image": "/uploads/9804314b0b430361.webp",
+              "schematic": "",
+              "project": "UTEC"
+            },
+            {
+              "key": "mauricio2014multirobot",
+              "title": "Multi-robot Exploration and Mapping Strategy in Underground Mines by Behavior Control",
+              "authors": [
+                "Antoni Mauricio",
+                "Ayrton Nieves",
+                "Yomar Castillo",
+                "Kenji Hilasaca",
+                "Christian Fonseca",
+                "Jhair Gallardo",
+                "Ricardo Rodríguez",
+                "Glen Rodríguez"
+              ],
+              "kind": "chapter",
+              "venue": "Multibody Mechatronic Systems (Mechanisms and Machine Science)",
+              "short": "Springer",
+              "year": "2014",
+              "month": "8",
+              "place": "",
+              "pages": "101–110",
+              "publisher": "Springer International Publishing",
+              "doi": "10.1007/978-3-319-09858-6_10",
+              "pdf": "",
+              "citations": "7",
+              "selected": false,
+              "tldr": "An exploration and mapping strategy for teams of robots in underground mines with unknown toxic-gas concentrations, using dynamic-graph scanning to reduce bandwidth and memory use.",
+              "abstract": "",
+              "bibtex": "@incollection{mauricio2014multirobot,\n  title     = {Multi-robot Exploration and Mapping Strategy in Underground Mines by Behavior Control},\n  author    = {Mauricio, Antoni and Nieves, Ayrton and Castillo, Yomar and Hilasaca, Kenji and Fonseca, Christian and Gallardo, Jhair and Rodr{\\'\\i}guez, Ricardo and Rodr{\\'\\i}guez, Glen},\n  booktitle = {Multibody Mechatronic Systems},\n  series    = {Mechanisms and Machine Science},\n  pages     = {101--110},\n  year      = {2014},\n  publisher = {Springer International Publishing},\n  doi       = {10.1007/978-3-319-09858-6_10}\n}",
+              "image": "/uploads/19e93dcf19cbb2be.webp",
+              "schematic": "",
+              "project": "CTIC"
+            }
+          ]
+        },
+        "es": {
+          "items": [
+            {
+              "key": "achanccaray2018fuzzy",
+              "title": "A Fuzzy Genetic Algorithm for Optimal Spatial Filter Selection for P300-Based Brain Computer Interfaces",
+              "authors": [
+                "David Achanccaray",
+                "Christian Flores",
+                "Christian Fonseca",
+                "Javier Andreu-Perez"
+              ],
+              "kind": "conference",
+              "venue": "2018 IEEE International Conference on Fuzzy Systems (FUZZ-IEEE)",
+              "short": "FUZZ-IEEE",
+              "year": "2018",
+              "month": "7",
+              "place": "Rio de Janeiro, Brazil",
+              "pages": "1–6",
+              "publisher": "IEEE",
+              "doi": "10.1109/FUZZ-IEEE.2018.8491676",
+              "pdf": "",
+              "citations": "6",
+              "selected": false,
+              "tldr": "Un algoritmo genético guiado por un sistema de inferencia difusa elige los filtros espaciales de una BCI P300 y supera el 90 % de exactitud y los 8 bits/min en la mayoría de los casos, en personas sanas y pacientes post-ACV.",
+              "abstract": "A fuzzy genetic algorithm to optimize spatial filter selection can improve the performance of P300-based brain computer interfaces (BCI); genetic algorithm searches an optimal configuration supported by a fuzzy inference system, it would reduce the error calculated during a 4 fold crossvalidation. The performance is measured through the accuracy and the bit rate, 4 methods based on fuzzy logic and Bayesian linear discriminant analysis are considered for the performance comparison. This proposed method has obtained significant results for healthy persons and post stroke patients, accuracies above 90% and bit rates greater than 8 bits/min for the most of cases evaluated in a P300-based BCI using the Hoffman approach.",
+              "bibtex": "@inproceedings{achanccaray2018fuzzy,\n  title     = {A Fuzzy Genetic Algorithm for Optimal Spatial Filter Selection for P300-Based Brain Computer Interfaces},\n  author    = {Achanccaray, David and Flores, Christian and Fonseca, Christian and Andreu-Perez, Javier},\n  booktitle = {2018 IEEE International Conference on Fuzzy Systems (FUZZ-IEEE)},\n  pages     = {1--6},\n  year      = {2018},\n  publisher = {IEEE},\n  doi       = {10.1109/FUZZ-IEEE.2018.8491676}\n}",
+              "image": "",
+              "schematic": "montage",
+              "project": "UTEC"
+            },
+            {
+              "key": "flores2018performance",
+              "title": "Performance Evaluation of a P300 Brain-Computer Interface Using a Kernel Extreme Learning Machine Classifier",
+              "authors": [
+                "Christian Flores",
+                "Christian Fonseca",
+                "David Achanccaray",
+                "Javier Andreu-Perez"
+              ],
+              "kind": "conference",
+              "venue": "2018 IEEE International Conference on Systems, Man, and Cybernetics (SMC)",
+              "short": "IEEE SMC",
+              "year": "2018",
+              "month": "10",
+              "place": "Miyazaki, Japan",
+              "pages": "3715–3719",
+              "publisher": "IEEE",
+              "doi": "10.1109/SMC.2018.00629",
+              "pdf": "",
+              "citations": "7",
+              "selected": false,
+              "tldr": "Una Kernel Extreme Learning Machine clasifica la onda P300 de personas sanas y con secuelas de ACV, con 100 % de exactitud por bloque y 18,38 bits/min, por delante de los demás clasificadores comparados.",
+              "abstract": "In this work, we present the use of Kernel Extreme Learning Machine (Kernel ELM) on electroencephalography EEG brain signals in order to classify the P300 wave during the subject development an oddball paradigm. Also, we propose a selection criteria in order to improve the classification accuracy. In this study, the brain signals of healthy and disabled subjects which suffered a stroke were recorded, analyzed and classified. The results reported that the best classification accuracy and average bitrate were 100% using target by block evaluation and 18.38 bits per minute, respectively. These results are compared to various machine learning algorithms so that our results outperformed them.",
+              "bibtex": "@inproceedings{flores2018performance,\n  title     = {Performance Evaluation of a P300 Brain-Computer Interface Using a Kernel Extreme Learning Machine Classifier},\n  author    = {Flores, Christian and Fonseca, Christian and Achanccaray, David and Andreu-Perez, Javier},\n  booktitle = {2018 IEEE International Conference on Systems, Man, and Cybernetics (SMC)},\n  pages     = {3715--3719},\n  year      = {2018},\n  publisher = {IEEE},\n  doi       = {10.1109/SMC.2018.00629}\n}",
+              "image": "",
+              "schematic": "erp",
+              "project": "UTEC"
+            },
+            {
+              "key": "achanccaray2017p300",
+              "title": "A P300-Based Brain Computer Interface for Smart Home Interaction through an ANFIS Ensemble",
+              "authors": [
+                "David Achanccaray",
+                "Christian Flores",
+                "Christian Fonseca",
+                "Javier Andreu-Perez"
+              ],
+              "kind": "conference",
+              "venue": "2017 IEEE International Conference on Fuzzy Systems (FUZZ-IEEE)",
+              "short": "FUZZ-IEEE",
+              "year": "2017",
+              "month": "7",
+              "place": "Naples, Italy",
+              "pages": "1–5",
+              "publisher": "IEEE",
+              "doi": "10.1109/FUZZ-IEEE.2017.8015770",
+              "pdf": "https://repository.essex.ac.uk/30090/1/manuscript_P300_anfis_smart_home.PDF",
+              "citations": "36",
+              "selected": true,
+              "tldr": "Un ensamble de clasificadores ANFIS por votación detecta la onda P300 en un solo ensayo con cuatro canales de EEG, con más de 75 % de exactitud media tanto en personas sanas como en pacientes post-ACV.",
+              "abstract": "Adaptive neuro fuzzy Inference systems (ANFIS) has been applied in brain computer interfaces (BCI) in different ways such as mapping of P300 or fusing information from EEG channels and it has reached high classification accuracy. This work proposes a combination of ANFIS classifiers by voting for a single-trial detection of a P300 wave in a BCI, using four channels; five healthy subjects and three post-stroke patients have participated in this study, each participant performs 4 BCI sessions, crossvalidation is applied to evaluate the classifier performance. The results of average accuracy were greater than 75% for all subjects, similar results were gotten for healthy subjects and post-stroke patients, but the better classifiers for each subject have achieved accuracies greater than 80%.",
+              "bibtex": "@inproceedings{achanccaray2017p300,\n  title     = {A P300-Based Brain Computer Interface for Smart Home Interaction through an ANFIS Ensemble},\n  author    = {Achanccaray, David and Flores, Christian and Fonseca, Christian and Andreu-Perez, Javier},\n  booktitle = {2017 IEEE International Conference on Fuzzy Systems (FUZZ-IEEE)},\n  pages     = {1--5},\n  year      = {2017},\n  publisher = {IEEE},\n  doi       = {10.1109/FUZZ-IEEE.2017.8015770}\n}",
+              "image": "/uploads/9804314b0b430361.webp",
+              "schematic": "",
+              "project": "UTEC"
+            },
+            {
+              "key": "mauricio2014multirobot",
+              "title": "Multi-robot Exploration and Mapping Strategy in Underground Mines by Behavior Control",
+              "authors": [
+                "Antoni Mauricio",
+                "Ayrton Nieves",
+                "Yomar Castillo",
+                "Kenji Hilasaca",
+                "Christian Fonseca",
+                "Jhair Gallardo",
+                "Ricardo Rodríguez",
+                "Glen Rodríguez"
+              ],
+              "kind": "chapter",
+              "venue": "Multibody Mechatronic Systems (Mechanisms and Machine Science)",
+              "short": "Springer",
+              "year": "2014",
+              "month": "8",
+              "place": "",
+              "pages": "101–110",
+              "publisher": "Springer International Publishing",
+              "doi": "10.1007/978-3-319-09858-6_10",
+              "pdf": "",
+              "citations": "7",
+              "selected": false,
+              "tldr": "Una estrategia de exploración y mapeo para equipos de robots en minas subterráneas con concentraciones de gases tóxicos desconocidas, con barrido sobre grafos dinámicos para reducir el uso de ancho de banda y de memoria.",
+              "abstract": "",
+              "bibtex": "@incollection{mauricio2014multirobot,\n  title     = {Multi-robot Exploration and Mapping Strategy in Underground Mines by Behavior Control},\n  author    = {Mauricio, Antoni and Nieves, Ayrton and Castillo, Yomar and Hilasaca, Kenji and Fonseca, Christian and Gallardo, Jhair and Rodr{\\'\\i}guez, Ricardo and Rodr{\\'\\i}guez, Glen},\n  booktitle = {Multibody Mechatronic Systems},\n  series    = {Mechanisms and Machine Science},\n  pages     = {101--110},\n  year      = {2014},\n  publisher = {Springer International Publishing},\n  doi       = {10.1007/978-3-319-09858-6_10}\n}",
+              "image": "/uploads/19e93dcf19cbb2be.webp",
+              "schematic": "",
+              "project": "CTIC"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "slug": "citations",
+      "kind": "citations",
+      "title": "Citations",
+      "title_es": "Citas",
+      "position": 102,
+      "visible": true,
+      "data": {
+        "en": {
+          "url": "https://scholar.google.com/citations?user=95NzphUAAAAJ&hl=en",
+          "updated": "2026-11-30",
+          "sinceYear": "2021",
+          "citations": "56",
+          "citationsSince": "26",
+          "hIndex": "4",
+          "hIndexSince": "3",
+          "i10": "1",
+          "i10Since": "1",
+          "perYear": [
+            {
+              "year": "2015",
+              "count": "1"
+            },
+            {
+              "year": "2016",
+              "count": "1"
+            },
+            {
+              "year": "2017",
+              "count": "2"
+            },
+            {
+              "year": "2018",
+              "count": "7"
+            },
+            {
+              "year": "2019",
+              "count": "4"
+            },
+            {
+              "year": "2020",
+              "count": "15"
+            },
+            {
+              "year": "2021",
+              "count": "4"
+            },
+            {
+              "year": "2022",
+              "count": "11"
+            },
+            {
+              "year": "2023",
+              "count": "1"
+            },
+            {
+              "year": "2024",
+              "count": "3"
+            },
+            {
+              "year": "2025",
+              "count": "0"
+            },
+            {
+              "year": "2026",
+              "count": "7"
+            }
+          ]
+        },
+        "es": {
+          "url": "https://scholar.google.com/citations?user=95NzphUAAAAJ&hl=en",
+          "updated": "2026-11-30",
+          "sinceYear": "2021",
+          "citations": "56",
+          "citationsSince": "26",
+          "hIndex": "4",
+          "hIndexSince": "3",
+          "i10": "1",
+          "i10Since": "1",
+          "perYear": [
+            {
+              "year": "2015",
+              "count": "1"
+            },
+            {
+              "year": "2016",
+              "count": "1"
+            },
+            {
+              "year": "2017",
+              "count": "2"
+            },
+            {
+              "year": "2018",
+              "count": "7"
+            },
+            {
+              "year": "2019",
+              "count": "4"
+            },
+            {
+              "year": "2020",
+              "count": "15"
+            },
+            {
+              "year": "2021",
+              "count": "4"
+            },
+            {
+              "year": "2022",
+              "count": "11"
+            },
+            {
+              "year": "2023",
+              "count": "1"
+            },
+            {
+              "year": "2024",
+              "count": "3"
+            },
+            {
+              "year": "2025",
+              "count": "0"
+            },
+            {
+              "year": "2026",
+              "count": "7"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "slug": "timeline",
+      "kind": "timeline",
+      "title": "Timeline",
+      "title_es": "Trayectoria",
+      "position": 103,
+      "visible": true,
+      "data": {
+        "en": {
+          "items": [
+            {
+              "date": "2026-09",
+              "text": "Started **NeuroVision**: reproducible 3D segmentation of brain MRI and CT across three public studies."
+            },
+            {
+              "date": "2018-10",
+              "text": "Paper at **IEEE SMC 2018** (Miyazaki, Japan): Kernel ELM for P300 classification."
+            },
+            {
+              "date": "2018-07",
+              "text": "Paper at **FUZZ-IEEE 2018** (Rio de Janeiro, Brazil): fuzzy genetic algorithm for spatial filter selection."
+            },
+            {
+              "date": "2017-07",
+              "text": "Paper at **FUZZ-IEEE 2017** (Naples, Italy): ANFIS ensemble for a smart-home P300 BCI."
+            },
+            {
+              "date": "2016-04",
+              "text": "Joined **UTEC** as research assistant on a state-funded post-stroke brain–computer interface."
+            },
+            {
+              "date": "2015",
+              "text": "**Diploma in Advanced Computing** at C-DAC, India."
+            },
+            {
+              "date": "2014-08",
+              "text": "Book chapter in Springer's **Mechanisms and Machine Science**: multi-robot exploration of underground mines."
+            }
+          ]
+        },
+        "es": {
+          "items": [
+            {
+              "date": "2026-09",
+              "text": "Inicio de **NeuroVision**: segmentación 3D reproducible de resonancias y tomografías cerebrales en tres estudios públicos."
+            },
+            {
+              "date": "2018-10",
+              "text": "Paper en **IEEE SMC 2018** (Miyazaki, Japón): Kernel ELM para clasificar la onda P300."
+            },
+            {
+              "date": "2018-07",
+              "text": "Paper en **FUZZ-IEEE 2018** (Río de Janeiro, Brasil): algoritmo genético difuso para elegir filtros espaciales."
+            },
+            {
+              "date": "2017-07",
+              "text": "Paper en **FUZZ-IEEE 2017** (Nápoles, Italia): ensamble ANFIS para una BCI P300 de hogar inteligente."
+            },
+            {
+              "date": "2016-04",
+              "text": "Ingreso a **UTEC** como asistente de investigación en una interfaz cerebro-computadora post-ACV con fondos del Estado."
+            },
+            {
+              "date": "2015",
+              "text": "**Diploma en Computación Avanzada** en C-DAC, India."
+            },
+            {
+              "date": "2014-08",
+              "text": "Capítulo de libro en **Mechanisms and Machine Science** de Springer: exploración multirrobot de minas subterráneas."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "slug": "education",
+      "kind": "education",
+      "title": "Education",
+      "title_es": "Formación",
+      "position": 104,
+      "visible": true,
+      "data": {
+        "en": {
+          "items": [
+            {
+              "degree": "BSc in Mechatronics Engineering",
+              "place": "Universidad Nacional de Ingeniería, Peru",
+              "years": "2011 – 2015"
+            },
+            {
+              "degree": "Diploma in Advanced Computing",
+              "place": "Centre for Development of Advanced Computing (C-DAC), India",
+              "years": "2015"
+            }
+          ]
+        },
+        "es": {
+          "items": [
+            {
+              "degree": "Ingeniería Mecatrónica",
+              "place": "Universidad Nacional de Ingeniería, Peru",
+              "years": "2011 – 2015"
+            },
+            {
+              "degree": "Diploma en Computación Avanzada",
+              "place": "Centre for Development of Advanced Computing (C-DAC), India",
+              "years": "2015"
             }
           ]
         }

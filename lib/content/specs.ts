@@ -13,6 +13,9 @@ export type SubFieldSpec = {
   // Campo igual en ambos idiomas (imágenes, URLs, tecnologías): editarlo actualiza
   // EN y ES a la vez y no exige traducción. Los tipos image/gallery ya son compartidos.
   shared?: boolean
+  // Para textarea: alto inicial (filas) y letra monoespaciada (BibTeX, código)
+  rows?: number
+  mono?: boolean
 }
 
 export type FieldSpec =
@@ -180,6 +183,126 @@ export const kindSpecs: Record<SectionKind, FieldSpec[]> = {
         { key: "current", label: "Puesto actual (badge resaltado)", type: "checkbox" },
         { key: "bullets", label: "Logros", type: "bullets", hint: "uno por línea" },
         { key: "tech", label: "Tecnologías", type: "tags", hint: "separadas por comas" },
+      ],
+    },
+  ],
+  // ── Perfil académico (/research) ──
+  "academic-profile": [
+    { key: "name", label: "Nombre", type: "text", shared: true },
+    {
+      key: "authorName",
+      label: "Nombre en las publicaciones",
+      type: "text",
+      shared: true,
+      hint: "se resalta en negrita en las listas de autores (ej. Christian Fonseca)",
+    },
+    { key: "position", label: "Puesto o grado", type: "text", hint: "ej. Maestría en Inteligencia Artificial (en curso)" },
+    { key: "affiliation", label: "Institución", type: "text", shared: true },
+    { key: "place", label: "Ciudad, país", type: "text" },
+    { key: "bio", label: "Bio", type: "textarea", hint: "párrafos separados por una línea en blanco" },
+    { key: "interests", label: "Líneas de investigación", type: "tags", hint: "separadas por comas" },
+    {
+      key: "links",
+      label: "Enlaces",
+      type: "items",
+      itemName: "enlace",
+      titleKey: "label",
+      fields: [
+        { key: "label", label: "Texto", type: "text", shared: true, hint: "ej. Google Scholar, ORCID, CV" },
+        { key: "url", label: "Dirección", type: "text", shared: true, hint: "https://… · mailto:… · /cv.pdf" },
+      ],
+    },
+  ],
+  publications: [
+    {
+      key: "items",
+      label: "Publicaciones (se ordenan solas por fecha, la más reciente arriba)",
+      type: "items",
+      itemName: "publicación",
+      titleKey: "title",
+      fields: [
+        { key: "title", label: "Título", type: "text", shared: true },
+        { key: "key", label: "Clave de cita", type: "text", shared: true, hint: "sin espacios, ej. fonseca2026neurovision" },
+        { key: "authors", label: "Autores", type: "tags", shared: true, hint: "en el orden del paper, separados por comas" },
+        { key: "venue", label: "Congreso, revista o libro", type: "text", shared: true },
+        { key: "short", label: "Sigla", type: "text", shared: true, hint: "va en la etiqueta: FUZZ-IEEE, MICCAI…" },
+        { key: "kind", label: "Tipo", type: "text", shared: true, hint: "conference | journal | chapter | preprint | thesis" },
+        { key: "year", label: "Año", type: "text", shared: true },
+        { key: "month", label: "Mes (opcional)", type: "text", shared: true, hint: "1–12" },
+        { key: "place", label: "Lugar (opcional)", type: "text", shared: true, hint: "ej. Naples, Italy" },
+        { key: "pages", label: "Páginas (opcional)", type: "text", shared: true, hint: "ej. 1–6" },
+        { key: "publisher", label: "Editorial (opcional)", type: "text", shared: true, hint: "IEEE, Springer…" },
+        { key: "doi", label: "DOI", type: "text", shared: true, hint: "ej. 10.1109/… sin https://doi.org/" },
+        { key: "pdf", label: "PDF de acceso abierto (opcional)", type: "text", shared: true },
+        { key: "citations", label: "Citas en Google Scholar", type: "text", shared: true },
+        { key: "selected", label: "Destacada (fondo resaltado)", type: "checkbox", shared: true },
+        {
+          key: "project",
+          label: "Proyecto de investigación (opcional)",
+          type: "text",
+          shared: true,
+          hint: "una palabra de su título, institución o centro, ej. UTEC",
+        },
+        { key: "tldr", label: "En una línea: qué aporta", type: "textarea" },
+        { key: "abstract", label: "Resumen (abstract, en inglés)", type: "textarea", shared: true, rows: 5 },
+        { key: "bibtex", label: "BibTeX", type: "textarea", shared: true, rows: 8, mono: true },
+        { key: "image", label: "Figura (opcional)", type: "image", aspect: 4 / 3 },
+        {
+          key: "schematic",
+          label: "Sin figura: esquema dibujado",
+          type: "text",
+          shared: true,
+          hint: "erp (onda P300) · montage (electrodos) · vacío = nada",
+        },
+      ],
+    },
+  ],
+  citations: [
+    { key: "url", label: "Perfil de Google Scholar", type: "text", shared: true },
+    { key: "updated", label: "Fecha de los datos", type: "text", shared: true, hint: "AAAA-MM-DD, sale como «actualizado el…»" },
+    { key: "citations", label: "Citas (total)", type: "text", shared: true },
+    { key: "hIndex", label: "Índice h (total)", type: "text", shared: true },
+    { key: "i10", label: "Índice i10 (total)", type: "text", shared: true },
+    { key: "sinceYear", label: "Año de la columna «desde»", type: "text", shared: true, hint: "Scholar muestra «Since 2021»" },
+    { key: "citationsSince", label: "Citas desde ese año", type: "text", shared: true },
+    { key: "hIndexSince", label: "Índice h desde ese año", type: "text", shared: true },
+    { key: "i10Since", label: "Índice i10 desde ese año", type: "text", shared: true },
+    {
+      key: "perYear",
+      label: "Citas por año (gráfico)",
+      type: "items",
+      itemName: "año",
+      titleKey: "year",
+      fields: [
+        { key: "year", label: "Año", type: "text", shared: true },
+        { key: "count", label: "Citas", type: "text", shared: true },
+      ],
+    },
+  ],
+  timeline: [
+    {
+      key: "items",
+      label: "Hitos (se ordenan solos por fecha)",
+      type: "items",
+      itemName: "hito",
+      titleKey: "text",
+      fields: [
+        { key: "date", label: "Fecha", type: "text", shared: true, hint: "AAAA o AAAA-MM" },
+        { key: "text", label: "Texto", type: "textarea", hint: "**así** queda en negrita" },
+      ],
+    },
+  ],
+  education: [
+    {
+      key: "items",
+      label: "Estudios",
+      type: "items",
+      itemName: "estudio",
+      titleKey: "degree",
+      fields: [
+        { key: "degree", label: "Título o grado", type: "text" },
+        { key: "place", label: "Institución, país", type: "text" },
+        { key: "years", label: "Años", type: "text", shared: true, hint: "ej. 2024 – 2026" },
       ],
     },
   ],

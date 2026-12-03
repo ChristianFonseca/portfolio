@@ -29,6 +29,7 @@ const ACTION_LABEL: Record<string, string> = {
   logout: "Cierre de sesión",
   "section.save": "Guardó sección",
   "section.visibility": "Cambió visibilidad de sección",
+  "research.layout": "Cambió el diseño del perfil académico",
   "section.move": "Reordenó sección",
   "post.create": "Creó artículo",
   "post.save": "Guardó artículo",
