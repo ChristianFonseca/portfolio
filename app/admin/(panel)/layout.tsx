@@ -1,9 +1,10 @@
 import { redirect } from "next/navigation"
 import Link from "next/link"
-import { Users, ExternalLink, LayoutGrid, Settings, MessageSquare, FileText, BarChart3, ScrollText, ShieldCheck } from "lucide-react"
+import { Users, ExternalLink, LayoutGrid, Settings, MessageSquare, FileText, BarChart3, ScrollText, ShieldCheck, GraduationCap } from "lucide-react"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { getSessionUser } from "@/lib/auth"
 import { sql } from "@/lib/db"
+import { isAcademicKind } from "@/lib/content/schemas"
 import { LogoutButton } from "@/components/admin/logout-button"
 import { BrandLogo } from "@/components/brand-logo"
 import { SidebarSections, type SidebarSection } from "@/components/admin/sidebar-sections"
@@ -17,9 +18,11 @@ export default async function PanelLayout({ children }: { children: React.ReactN
 
   let sections: SidebarSection[] = []
   try {
-    sections = await sql<SidebarSection[]>`
-      select slug, title, position, visible from sections order by position
-    `
+    sections = (
+      await sql<(SidebarSection & { kind: string })[]>`
+        select slug, kind, title, position, visible from sections order by position
+      `
+    ).filter((s) => !isAcademicKind(s.kind))
   } catch (error) {
     console.error("panel layout sections:", error)
   }
@@ -81,6 +84,15 @@ export default async function PanelLayout({ children }: { children: React.ReactN
                 >
                   <FileText className="h-4 w-4" />
                   Blog
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/research"
+                  className="flex items-center gap-2 rounded-lg px-2 py-2 text-sm text-muted-foreground transition-colors hover:bg-card/80 hover:text-foreground"
+                >
+                  <GraduationCap className="h-4 w-4" />
+                  Perfil académico
                 </Link>
               </li>
               <li>

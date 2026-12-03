@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { Pencil, EyeOff } from "lucide-react"
 import { sql } from "@/lib/db"
+import { isAcademicKind } from "@/lib/content/schemas"
 import { Badge } from "@/components/ui/badge"
 
 export const dynamic = "force-dynamic"
@@ -17,10 +18,12 @@ export default async function AdminOverviewPage() {
   let sections: SectionCard[] = []
   let dbError = false
   try {
-    sections = await sql<SectionCard[]>`
-      select slug, kind, title, visible, to_char(updated_at, 'DD Mon YYYY, HH24:MI') as updated_at
-      from sections order by position
-    `
+    sections = (
+      await sql<SectionCard[]>`
+        select slug, kind, title, visible, to_char(updated_at, 'DD Mon YYYY, HH24:MI') as updated_at
+        from sections order by position
+      `
+    ).filter((s) => !isAcademicKind(s.kind))
   } catch (error) {
     console.error("admin overview:", error)
     dbError = true
@@ -78,6 +81,14 @@ export default async function AdminOverviewPage() {
           ))}
         </div>
       )}
+
+      <p className="mt-8 text-sm text-muted-foreground">
+        La página de investigación (publicaciones, citas, trayectoria) se edita en{" "}
+        <Link href="/research" className="text-primary hover:underline">
+          Perfil académico
+        </Link>
+        .
+      </p>
     </div>
   )
 }

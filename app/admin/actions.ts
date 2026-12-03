@@ -4,7 +4,8 @@ import { revalidateTag } from "next/cache"
 import { z } from "zod"
 import { sql } from "@/lib/db"
 import { hashPassword, requireAdmin, requireAdminRole, type UserRole } from "@/lib/auth"
-import { kindSchemas, localizedSchema, type SectionKind } from "@/lib/content/schemas"
+import { isAcademicKind, kindSchemas, localizedSchema, type SectionKind } from "@/lib/content/schemas"
+import { STATIC_SECTIONS } from "@/lib/content/queries"
 import { getSetting, setSetting } from "@/lib/settings"
 import {
   SETTING_BLOCKED,
@@ -34,6 +35,7 @@ import {
   SETTING_CHAT_DAILY_LIMIT,
   SETTING_CHAT_GLOBAL_LIMIT,
 } from "@/lib/chat/guardrails"
+import { DEFAULT_RESEARCH_LAYOUT, SETTING_RESEARCH_LAYOUT, isResearchLayout } from "@/lib/research/layout"
 
 export type ActionResult = { ok: true } | { ok: false; error: string }
 
@@ -51,10 +53,13 @@ export async function saveSection(slug: string, payload: SaveSectionPayload): Pr
       select id, kind, data from sections where slug = ${slug}
     `
     const section = rows[0]
-    if (!section) return { ok: false, error: "Sección no encontrada" }
+    // Sección nueva que aún no está en la base (p. ej. las del perfil académico): se crea al guardar
+    const fallback = section ? undefined : STATIC_SECTIONS.find((s) => s.slug === slug)
+    if (!section && !fallback) return { ok: false, error: "Sección no encontrada" }
+    const kind = (section ?? fallback)!.kind
 
-    if (!kindSchemas[section.kind]) return { ok: false, error: `Tipo de sección desconocido: ${section.kind}` }
-    const parsed = localizedSchema(section.kind).safeParse({ en: payload.en, es: payload.es })
+    if (!kindSchemas[kind]) return { ok: false, error: `Tipo de sección desconocido: ${kind}` }
+    const parsed = localizedSchema(kind).safeParse({ en: payload.en, es: payload.es })
     if (!parsed.success) {
       const issue = parsed.error.issues[0]
       return { ok: false, error: `Datos inválidos: ${issue.path.join(".")} — ${issue.message}` }
@@ -66,12 +71,20 @@ export async function saveSection(slug: string, payload: SaveSectionPayload): Pr
     }
 
     await sql.begin(async (tx) => {
-      await tx`insert into section_revisions (section_id, data, saved_by) values (${section.id}, ${tx.json(section.data as never)}, ${admin.email})`
-      await tx`
-        update sections
-        set data = ${tx.json(parsed.data as never)}, title = ${title.data}, title_es = ${titleEs.data}, updated_at = now()
-        where id = ${section.id}
-      `
+      if (section) {
+        await tx`insert into section_revisions (section_id, data, saved_by) values (${section.id}, ${tx.json(section.data as never)}, ${admin.email})`
+        await tx`
+          update sections
+          set data = ${tx.json(parsed.data as never)}, title = ${title.data}, title_es = ${titleEs.data}, updated_at = now()
+          where id = ${section.id}
+        `
+      } else if (fallback) {
+        await tx`
+          insert into sections (slug, kind, title, title_es, position, visible, data)
+          values (${slug}, ${kind}, ${title.data}, ${titleEs.data}, ${fallback.position}, ${fallback.visible}, ${tx.json(parsed.data as never)})
+          on conflict (slug) do nothing
+        `
+      }
     })
 
     revalidateTag("content")
@@ -424,6 +437,22 @@ export async function rebuildKnowledgeBase(): Promise<{ ok: true; kb: KnowledgeB
   }
 }
 
+// Distribución de la página /research (Perfil académico)
+export async function setResearchLayout(layout: string): Promise<ActionResult> {
+  try {
+    const admin = await requireAdmin()
+    if (!isResearchLayout(layout)) return { ok: false, error: "Diseño no válido" }
+    const previous = await getSetting<string>(SETTING_RESEARCH_LAYOUT, DEFAULT_RESEARCH_LAYOUT)
+    await setSetting(SETTING_RESEARCH_LAYOUT, layout)
+    revalidateTag("content")
+    void logAudit({ actor: admin.email, action: "research.layout", target: layout, detail: { previous } })
+    return { ok: true }
+  } catch (error) {
+    console.error("setResearchLayout:", error)
+    return { ok: false, error: "Error al guardar el diseño" }
+  }
+}
+
 export async function toggleVisible(slug: string): Promise<ActionResult> {
   try {
     const admin = await requireAdmin()
@@ -443,9 +472,11 @@ export async function toggleVisible(slug: string): Promise<ActionResult> {
 export async function moveSection(slug: string, direction: "up" | "down"): Promise<ActionResult> {
   try {
     const admin = await requireAdmin()
-    const sections = await sql<{ id: number; slug: string; position: number }[]>`
-      select id, slug, position from sections order by position
-    `
+    const sections = (
+      await sql<{ id: number; slug: string; kind: string; position: number }[]>`
+        select id, slug, kind, position from sections order by position
+      `
+    ).filter((s) => !isAcademicKind(s.kind))
     const index = sections.findIndex((s) => s.slug === slug)
     if (index < 0) return { ok: false, error: "Sección no encontrada" }
     const swapWith = direction === "up" ? index - 1 : index + 1

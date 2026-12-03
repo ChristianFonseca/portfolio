@@ -145,6 +145,8 @@ export function SectionEditor({
   titleEs,
   spec,
   initialData,
+  back = { href: "/", label: "Secciones" },
+  view = { label: "Ver landing", en: "https://christianfonseca.dev", es: "https://christianfonseca.dev/es" },
 }: {
   slug: string
   kind: SectionKind
@@ -152,6 +154,9 @@ export function SectionEditor({
   titleEs: string
   spec: FieldSpec[]
   initialData: { en?: Record<string, unknown>; es?: Record<string, unknown> }
+  // De dónde se viene (migas) y qué página pública muestra esta sección
+  back?: { href: string; label: string }
+  view?: { label: string; en: string; es: string }
 }) {
   const [models, setModels] = useState<Record<Locale, FormModel>>(() => {
     const en = toFormModel(spec, initialData.en ?? {})
@@ -321,8 +326,8 @@ export function SectionEditor({
       <div className="sticky top-0 z-20 -mx-6 mb-6 border-b border-border bg-background/85 px-6 py-3 backdrop-blur-md">
         <div className="flex flex-wrap items-center gap-3">
           <p className="text-sm text-muted-foreground">
-            <Link href="/" className="hover:text-primary transition-colors">
-              Secciones
+            <Link href={back.href} className="hover:text-primary transition-colors">
+              {back.label}
             </Link>{" "}
             / <span className="font-semibold text-foreground">{active === "es" ? titles.es : titles.en}</span>
           </p>
@@ -360,12 +365,8 @@ export function SectionEditor({
               </Button>
             )}
             <Button variant="outline" size="sm" className="text-xs" asChild>
-              <a
-                href={active === "es" ? "https://christianfonseca.dev/es" : "https://christianfonseca.dev"}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Ver landing <ExternalLink className="ml-1 h-3 w-3" />
+              <a href={view[active]} target="_blank" rel="noopener noreferrer">
+                {view.label} <ExternalLink className="ml-1 h-3 w-3" />
               </a>
             </Button>
             <Button
@@ -604,10 +605,10 @@ export function SectionEditor({
                               />
                             ) : sub.type === "textarea" || sub.type === "bullets" ? (
                               <textarea
-                                rows={sub.type === "bullets" ? 5 : 3}
+                                rows={sub.rows ?? (sub.type === "bullets" ? 5 : 3)}
                                 value={String(item[sub.key] ?? "")}
                                 onChange={(e) => setItemField(field.key, i, sub.key, e.target.value)}
-                                className={`${inputClass} resize-y`}
+                                className={`${inputClass} resize-y ${sub.mono ? "font-mono text-xs" : ""}`}
                               />
                             ) : sub.type === "month" ? (
                               <input

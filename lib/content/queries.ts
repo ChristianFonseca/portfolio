@@ -4,15 +4,20 @@ import staticData from "./static-data.json"
 import type { Locale } from "@/lib/i18n/dictionaries"
 import type {
   AboutData,
+  AcademicProfileData,
   ApproachData,
+  CitationsData,
+  EducationData,
   ExperienceData,
   FaqData,
   HeroData,
   LandingContent,
   ProjectsData,
+  PublicationsData,
   ResearchData,
   SectionRecord,
   SkillsData,
+  TimelineData,
 } from "./schemas"
 
 export const STATIC_SECTIONS = staticData.sections as SectionRecord[]
@@ -73,6 +78,11 @@ function buildContent(rows: SectionRecord[], locale: Locale): LandingContent {
     teaching: entry<ExperienceData>("teaching"),
     faq: entry<FaqData>("faq"),
     approach: entry<ApproachData>("approach"),
+    academicProfile: entry<AcademicProfileData>("academic-profile"),
+    publications: entry<PublicationsData>("publications"),
+    citations: entry<CitationsData>("citations"),
+    timeline: entry<TimelineData>("timeline"),
+    education: entry<EducationData>("education"),
   }
 }
 

@@ -23,6 +23,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       alternates: { languages: { en: SITE, es: `${SITE}/es` } },
     },
     {
+      url: `${SITE}/research`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.8,
+      alternates: { languages: { en: `${SITE}/research`, es: `${SITE}/es/research` } },
+    },
+    {
+      url: `${SITE}/es/research`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.7,
+      alternates: { languages: { en: `${SITE}/research`, es: `${SITE}/es/research` } },
+    },
+    {
       url: `${SITE}/blog`,
       lastModified: new Date(),
       changeFrequency: "weekly",
