@@ -368,6 +368,30 @@
   display: none;
 }
 
+/* La mascota del asistente también va en tinta dentro del perfil académico: sin el
+   color de marca ni su halo morado (el lanzador lo trae en un style en línea, de ahí
+   el !important). Gris como las fotos de la página. */
+html:has(.research) [data-assistant] > button {
+  filter: grayscale(1) drop-shadow(0 10px 24px rgb(0 0 0 / 0.18)) !important;
+}
+
+html.dark:has(.research) [data-assistant] > button {
+  filter: grayscale(1) drop-shadow(0 10px 24px rgb(0 0 0 / 0.45)) !important;
+}
+
+/* El botón de tema es el compartido con la landing (hover morado): aquí, como el
+   enlace de idioma de al lado, regla y tinta. */
+.research .research-toggle {
+  border-color: var(--rule);
+  background: transparent;
+  color: var(--ink-2);
+}
+
+.research .research-toggle:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
 /* En pantallas muy anchas (un 4K al 100 %) la página crece con la ventana en vez de
    quedarse como una tira en el centro: sube la fuente base y con ella todo lo medido
    en rem (textos, márgenes, anchos máximos). Hasta 1600 px no cambia nada. */
