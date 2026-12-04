@@ -464,7 +464,7 @@ function Header({ c, width, sticky = false, anchors = true }: { c: Ctx; width: s
             <Languages className="h-3.5 w-3.5" />
             {t.switchTo}
           </Link>
-          <ThemeToggle />
+          <ThemeToggle className="research-toggle" />
         </div>
       </div>
     </header>
