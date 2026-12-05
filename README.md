@@ -1,69 +1,98 @@
-# Portfolio - Next.js Project
+# Portfolio — christianfonseca.dev
 
-Este es un proyecto front-end desarrollado con [Next.js](https://nextjs.org/) 15, utilizando [React](https://react.dev/), [Tailwind CSS](https://tailwindcss.com/) y una amplia variedad de componentes de interfaz de usuario de [Radix UI](https://www.radix-ui.com/).
+Sitio personal de Christian Fonseca, hecho con [Next.js](https://nextjs.org/) 15 (App Router), [React](https://react.dev/) 19 y [Tailwind CSS](https://tailwindcss.com/) 4: landing en inglés y español, blog, perfil académico, un asistente conversacional y un panel de administración para editar el contenido.
 
-## Requisitos Previos
+## Requisitos previos
 
-Antes de comenzar, asegúrate de tener instalado en tu entorno local:
-- [Node.js](https://nodejs.org/) (se recomienda Node.js 18.17 o superior para Next.js 15)
-- [pnpm](https://pnpm.io/) (El gestor de paquetes utilizado en este repositorio, según su archivo `pnpm-lock.yaml`)
+- [Node.js](https://nodejs.org/) 18.18 o superior (el mínimo de Next.js 15).
+- [pnpm](https://pnpm.io/): el repositorio usa `pnpm-lock.yaml`.
 
-Si no tienes `pnpm` instalado, puedes instalarlo globalmente ejecutando:
+Si no tienes `pnpm`:
+
 ```bash
 npm install -g pnpm
 ```
 
-## Instalación de Dependencias
-
-Una vez dentro del directorio del proyecto (`/portfolio`), abre una terminal y ejecuta el siguiente comando para instalar las librerías necesarias:
+## Instalación
 
 ```bash
 pnpm install
 ```
 
-## Entorno de Desarrollo
+## Desarrollo
 
-Para correr la aplicación en modo desarrollo (y aplicar cambios en tiempo real), ejecuta:
-
-```bash
-pnpm run dev
-```
-o simplemente:
 ```bash
 pnpm dev
 ```
 
-Abre en tu navegador [http://localhost:3000](http://localhost:3000) para ver el resultado. Puedes empezar a editar el proyecto modificando los archivos en la carpeta `app/`. La página se actualizará automáticamente conforme guardes tus cambios.
+Abre [http://localhost:3000](http://localhost:3000). Los cambios en `app/`, `components/` y `lib/` se recargan solos.
 
-## Compilación para Producción
-
-Para preparar la aplicación para subirla a producción y crear una versión optimizada del proyecto, utiliza:
+## Compilación para producción
 
 ```bash
-pnpm run build
+pnpm build
+pnpm start
 ```
 
-Este comando generará una carpeta `.next/` con la versión de producción de la aplicación.
-Una vez compilada, puedes iniciar el proyecto en el puerto de producción ejecutando:
+`pnpm build` genera la versión optimizada en `.next/`; `pnpm start` la sirve.
+
+## Verificación de tipos
 
 ```bash
-pnpm run start
+pnpm typecheck
 ```
 
-## Script de Validaciones
+Corre `tsc --noEmit` sobre todo el proyecto.
 
-Para validar tu código en busca de posibles problemas de tipado o convenciones, puedes ejecutar el linter incluido en el proyecto:
+## Tecnologías
 
-```bash
-pnpm run lint
-```
-
-## Tecnologías Utilizadas
-
-- **Framework Web:** Next.js 15.5.4
-- **Librería de UI:** React 19.1.0
+- **Framework:** Next.js 15.5.25 (App Router), React 19.1.9
 - **Estilos:** Tailwind CSS 4 + PostCSS
-- **Componentes:** Radix UI (`@radix-ui/react-*`), Sonner, Vaul, Embla Carousel.
-- **Iconografía:** Lucide React
-- **Validaciones y Formularios:** React Hook Form + Zod
-- **Otros:** Framer Motion o Tailwing CSS Animate para animaciones, Recharts para gráficos, y MailerSend.
+- **Componentes:** Radix UI (`@radix-ui/react-*`), Sonner, Vaul, Embla Carousel
+- **Iconos:** Lucide React
+- **Formularios y validación:** React Hook Form + Zod
+- **Gráficos:** Recharts
+- **Datos y servicios:** Postgres (cliente `postgres`), Resend para el correo de contacto (API REST) y Gemini para el asistente
+
+## Arquitectura
+
+- **Contenido:** cada bloque de la web es una fila de la tabla `sections` en Postgres, con sus datos en JSONB por idioma (`{ en, es }`). `lib/content/queries.ts` los lee con caché (`unstable_cache`, etiqueta `content`). Si una sección no existe en la base, o la base no responde, se usa `lib/content/static-data.json`, así que la web arranca aunque no haya base de datos.
+- **Esquemas:** los tipos y validaciones de cada sección están en `lib/content/schemas.ts` (Zod) y los formularios del admin en `lib/content/specs.ts`. El esquema SQL está en `db/schema.sql`.
+- **Idiomas:** `/` en inglés y `/es` en español; los textos fijos están en `lib/i18n/dictionaries.ts`.
+- **Admin:** `app/admin` permite editar las secciones (con historial de revisiones), el blog, los usuarios, los ajustes del asistente y consultar la bitácora de cambios.
+- **Asistente:** widget con una mascota animada (`components/assistant`) que responde con Gemini, con límites diarios configurables desde el admin.
+- **Build sin base de datos:** las rutas que consultan Postgres son `force-dynamic`, de modo que `pnpm build` nunca depende de la base.
+
+### Variables de entorno
+
+| Variable | Uso |
+|---|---|
+| `DATABASE_URL` | Conexión a Postgres (contenido, blog, admin) |
+| `SESSION_SECRET` | Firma de las sesiones del admin y hash de las IPs de visitantes |
+| `GEMINI_API_KEY` | Respuestas del asistente |
+| `RESEND_API_KEY` | Envío del formulario de contacto |
+
+Sin `DATABASE_URL` la web pública funciona con el contenido estático; el admin necesita la base.
+
+## Perfil académico (`/research`)
+
+`/research` y `/es/research` muestran publicaciones (con BibTeX, DOI y resumen), citas de Google Scholar, trayectoria, formación, proyectos de investigación, docencia y puesto actual.
+
+- Las secciones académicas (`academic-profile`, `publications`, `citations`, `timeline`, `education`) se leen de `static-data.json` hasta que se guardan por primera vez desde **Perfil académico** en el admin; en ese momento se crean en la base.
+- La docencia, los proyectos y el puesto actual salen de las mismas secciones que la landing.
+- El diseño de la página se elige en el admin y se puede previsualizar con `?layout=`.
+- Tiene paleta propia en tinta y papel (clase `.research` en `app/globals.css`) y favicon propio (`app/research/icon.svg`).
+
+## Scripts de contenido
+
+Todos leen `DATABASE_URL` y son idempotentes: se pueden correr varias veces.
+
+- `scripts/seed.mjs`: contenido base y ajustes iniciales.
+- `scripts/seed-*.mjs`: proyectos, blog y proyectos de investigación.
+- `scripts/migrate-*.mjs`: cambios de esquema o de ajustes; se corren antes de desplegar la versión que los usa.
+- `scripts/update-from-cv-*.mjs`: alinean la web con cada versión del CV. Guardan la versión anterior de cada sección en `section_revisions` antes de modificarla. Con `--static` aplican el mismo cambio a `lib/content/static-data.json`.
+
+```bash
+DATABASE_URL=... node scripts/update-from-cv-2026-12.mjs
+node scripts/update-from-cv-2026-12.mjs --static
+```
