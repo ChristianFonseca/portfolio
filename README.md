@@ -73,3 +73,26 @@ Corre `tsc --noEmit` sobre todo el proyecto.
 | `RESEND_API_KEY` | Envío del formulario de contacto |
 
 Sin `DATABASE_URL` la web pública funciona con el contenido estático; el admin necesita la base.
+
+## Perfil académico (`/research`)
+
+`/research` y `/es/research` muestran publicaciones (con BibTeX, DOI y resumen), citas de Google Scholar, trayectoria, formación, proyectos de investigación, docencia y puesto actual.
+
+- Las secciones académicas (`academic-profile`, `publications`, `citations`, `timeline`, `education`) se leen de `static-data.json` hasta que se guardan por primera vez desde **Perfil académico** en el admin; en ese momento se crean en la base.
+- La docencia, los proyectos y el puesto actual salen de las mismas secciones que la landing.
+- El diseño de la página se elige en el admin y se puede previsualizar con `?layout=`.
+- Tiene paleta propia en tinta y papel (clase `.research` en `app/globals.css`) y favicon propio (`app/research/icon.svg`).
+
+## Scripts de contenido
+
+Todos leen `DATABASE_URL` y son idempotentes: se pueden correr varias veces.
+
+- `scripts/seed.mjs`: contenido base y ajustes iniciales.
+- `scripts/seed-*.mjs`: proyectos, blog y proyectos de investigación.
+- `scripts/migrate-*.mjs`: cambios de esquema o de ajustes; se corren antes de desplegar la versión que los usa.
+- `scripts/update-from-cv-*.mjs`: alinean la web con cada versión del CV. Guardan la versión anterior de cada sección en `section_revisions` antes de modificarla. Con `--static` aplican el mismo cambio a `lib/content/static-data.json`.
+
+```bash
+DATABASE_URL=... node scripts/update-from-cv-2026-12.mjs
+node scripts/update-from-cv-2026-12.mjs --static
+```
