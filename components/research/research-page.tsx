@@ -882,9 +882,14 @@ function ProjectBody({ item, c, size, card = false }: { item: ResearchItem; c: C
           <summary className="inline-flex items-center gap-1 font-mono text-[0.6875rem] uppercase tracking-wide text-[var(--ink-2)] transition-colors hover:text-[var(--ink)]">
             <span className="transition-transform group-open/hl:rotate-90">›</span> {t.highlights}
           </summary>
-          <ul className="mt-2 space-y-1.5 border-l border-[var(--rule)] pl-4 text-[0.95rem] leading-relaxed text-[var(--ink-2)]">
+          {/* Viñeta cuadrada en tinta tenue, centrada en la primera línea; el texto que
+              sigue queda alineado con la primera (sangría francesa) */}
+          <ul className="mt-3 space-y-2 text-[0.95rem] leading-relaxed text-[var(--ink-2)]">
             {item.bullets.map((b) => (
-              <li key={b}>{b}</li>
+              <li key={b} className="flex gap-3">
+                <span aria-hidden className="mt-[0.66em] h-[5px] w-[5px] shrink-0 bg-[var(--ink-3)]" />
+                <span className="min-w-0">{b}</span>
+              </li>
             ))}
           </ul>
         </details>
