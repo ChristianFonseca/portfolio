@@ -3,7 +3,7 @@
 //    si no hay uno con ese título; si ya existe, no se toca lo editado en el admin), y la
 //    lista queda con lo más reciente primero.
 //  - Trayectoria: el fix fusionado en bkmr 0.2.2.9000 con crédito en su NEWS (2026-12).
-//  - Perfil académico: la línea de investigación de computación bayesiana y auditoría, y la
+//  - Perfil académico: la línea de investigación de computación bayesiana y software estadístico, y la
 //    bio con la auditoría de bkmr.
 // Los manuscritos en revisión NO van a la sección de publicaciones (solo revisadas por pares).
 // Antes de cambiar una sección guarda una revisión, igual que el admin.
@@ -52,6 +52,11 @@ const BIO = {
 }
 
 const INTEREST = {
+  en: "Bayesian computation & statistical software",
+  es: "Computación bayesiana y software estadístico",
+}
+// Nombre del primer borrador (solo llegó a static-data.json): se reemplaza en su lugar
+const INTEREST_OLD = {
   en: "Bayesian computation & auditing of statistical software",
   es: "Computación bayesiana y auditoría de software estadístico",
 }
@@ -98,7 +103,11 @@ const PATCHES = {
       const d = data[loc]
       if (!d) continue
       d.interests ??= []
-      if (!d.interests.includes(INTEREST[loc])) {
+      const old = d.interests.indexOf(INTEREST_OLD[loc])
+      if (old >= 0 && !d.interests.includes(INTEREST[loc])) {
+        d.interests[old] = INTEREST[loc]
+        done.push(`${loc}: línea de investigación renombrada`)
+      } else if (!d.interests.includes(INTEREST[loc])) {
         d.interests.push(INTEREST[loc])
         done.push(`${loc}: línea de investigación`)
       }
