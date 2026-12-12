@@ -8,12 +8,12 @@ const META: Record<Locale, { title: string; description: string }> = {
   en: {
     title: "Christian Fonseca Rodriguez — Research",
     description:
-      "Research profile: brain–computer interfaces, EEG signal processing and medical image segmentation. Publications, citations from Google Scholar and research projects.",
+      "Research profile: brain–computer interfaces, EEG signal processing, medical image segmentation and Bayesian computation. Publications, citations from Google Scholar and research projects.",
   },
   es: {
     title: "Christian Fonseca Rodriguez — Investigación",
     description:
-      "Perfil de investigación: interfaces cerebro-computadora, procesamiento de señales EEG y segmentación de imágenes médicas. Publicaciones, citas de Google Scholar y proyectos de investigación.",
+      "Perfil de investigación: interfaces cerebro-computadora, procesamiento de señales EEG, segmentación de imágenes médicas y computación bayesiana. Publicaciones, citas de Google Scholar y proyectos de investigación.",
   },
 }
 
