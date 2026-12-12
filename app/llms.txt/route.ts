@@ -20,7 +20,9 @@ export async function GET() {
 - English: https://christianfonseca.dev
 - Spanish: https://christianfonseca.dev/es
 - Blog: https://christianfonseca.dev/blog
-- CV (PDF): https://christianfonseca.dev/cv.pdf${blogSection}
+- CV (PDF): https://christianfonseca.dev/cv.pdf
+- Research profile (publications, research projects): https://christianfonseca.dev/research
+- Research CV (PDF): https://christianfonseca.dev/cv-research.pdf${blogSection}
 `
 
   return new Response(body, {

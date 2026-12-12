@@ -21,8 +21,9 @@ if (!PROJECT.en || !PROJECT.es) throw new Error("falta el proyecto de bkmr en re
 const ORDER = [
   (t) => t === PROJECT.en.title || t === PROJECT.es.title,
   (t) => t.startsWith("NeuroVision"),
-  (t) => t === "Brain-Computer Interface" || t === "Interfaz Cerebro-Computadora",
-  (t) => t === "Mining Robot" || t === "Robot Minero",
+  // En prod el admin los renombró ("Post-Stroke Brain-Computer Interface", "… post-ACV"): por contenido
+  (t) => /Brain-Computer Interface|Cerebro-Computadora/i.test(t),
+  (t) => /Mining Robot|Robot Minero/i.test(t),
 ]
 const projectRank = (title) => {
   const i = ORDER.findIndex((match) => match(title))
