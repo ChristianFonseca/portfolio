@@ -3,7 +3,8 @@
 //    si no hay uno con ese título; si ya existe, no se toca lo editado en el admin), y la
 //    lista queda con lo más reciente primero.
 //  - Trayectoria: el fix fusionado en bkmr 0.2.2.9000 con crédito en su NEWS (2026-12).
-//  - Perfil académico: la línea de investigación de computación bayesiana y auditoría.
+//  - Perfil académico: la línea de investigación de computación bayesiana y auditoría, y la
+//    bio con la auditoría de bkmr.
 // Los manuscritos en revisión NO van a la sección de publicaciones (solo revisadas por pares).
 // Antes de cambiar una sección guarda una revisión, igual que el admin.
 // Uso: DATABASE_URL=... node scripts/add-bkmr-research-2026-12.mjs   (base de datos)
@@ -34,6 +35,22 @@ const TIMELINE = {
   es: "Corregido en la versión de desarrollo del paquete de R **bkmr** el error del muestreador que encontré, con crédito en su NEWS.",
 }
 
+// Bio: solo se cambia el texto exacto actual (si el admin lo editó, se respeta y se avisa)
+const BIO = {
+  en: [
+    ["I work on machine learning for brain signals and medical images.",
+      "I work on machine learning for brain signals and medical images, and on Bayesian computation."],
+    ["I'm now building NeuroVision, a workspace",
+      "I'm now auditing bkmr, the R package for Bayesian kernel machine regression of environmental exposure mixtures: I found a sampler error whose fix was merged with credit in the package. I'm also building NeuroVision, a workspace"],
+  ],
+  es: [
+    ["Trabajo en aprendizaje automático para señales cerebrales e imágenes médicas.",
+      "Trabajo en aprendizaje automático para señales cerebrales e imágenes médicas, y en computación bayesiana."],
+    ["Hoy construyo NeuroVision, un entorno",
+      "Hoy audito bkmr, el paquete de R de regresión bayesiana con máquinas de kernel para mezclas de exposiciones ambientales: encontré un error en su muestreador cuya corrección se fusionó con crédito en el paquete. También construyo NeuroVision, un entorno"],
+  ],
+}
+
 const INTEREST = {
   en: "Bayesian computation & auditing of statistical software",
   es: "Computación bayesiana y auditoría de software estadístico",
@@ -47,9 +64,14 @@ const PATCHES = {
       if (!d) continue
       d.items ??= []
       // Cualquiera de los dos títulos cuenta: el admin pudo copiar uno al otro idioma
-      if (!d.items.some((i) => i.title === PROJECT.en.title || i.title === PROJECT.es.title)) {
+      const mine = d.items.find((i) => i.title === PROJECT.en.title || i.title === PROJECT.es.title)
+      if (!mine) {
         d.items.push(structuredClone(PROJECT[loc]))
         done.push(`${loc}: proyecto bkmr`)
+      } else if (!mine.images?.length && PROJECT[loc].images.length) {
+        // Figura del ejemplo del issue #43; si el admin ya subió imágenes, se respetan
+        mine.images = [...PROJECT[loc].images]
+        done.push(`${loc}: figura del proyecto bkmr`)
       }
       // Lo más reciente primero; un proyecto que no está en la lista conserva su orden relativo al final
       const before = d.items.map((i) => i.title).join("\n")
@@ -76,9 +98,19 @@ const PATCHES = {
       const d = data[loc]
       if (!d) continue
       d.interests ??= []
-      if (d.interests.includes(INTEREST[loc])) continue
-      d.interests.push(INTEREST[loc])
-      done.push(`${loc}: línea de investigación`)
+      if (!d.interests.includes(INTEREST[loc])) {
+        d.interests.push(INTEREST[loc])
+        done.push(`${loc}: línea de investigación`)
+      }
+      for (const [from, to] of BIO[loc]) {
+        if (d.bio?.includes(to)) continue
+        if (d.bio?.includes(from)) {
+          d.bio = d.bio.replace(from, to)
+          done.push(`${loc}: bio`)
+        } else {
+          console.warn(`  aviso ${loc}: la bio no tiene «${from.slice(0, 40)}…» (editada en el admin), no se toca`)
+        }
+      }
     }
     return done
   },

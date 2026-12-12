@@ -14,7 +14,7 @@ export const researchEn = [
     departmentUrl: "",
     startDate: "2026-08",
     endDate: "",
-    images: [],
+    images: ["/projects/bkmr/prior-check.webp"],
     bullets: [
       "Derived that the acceptance ratio of the variable-selection step has an inverted term, so the sampler down-weights the model with no exposures by a factor of 4 (up to 9 with hierarchical selection) and inflates posterior inclusion probabilities.",
       "Verified it against an exact calculation, a separately written sampler and a corrected copy of the package, and gave a reweighting correction for analyses already run.",
@@ -105,7 +105,7 @@ export const researchEs = [
     departmentUrl: "",
     startDate: "2026-08",
     endDate: "",
-    images: [],
+    images: ["/projects/bkmr/prior-check.webp"],
     bullets: [
       "Derivé que el cociente de aceptación del paso de selección de variables tiene un término invertido: el muestreador penaliza por un factor de 4 (hasta 9 con selección jerárquica) al modelo sin exposiciones e infla las probabilidades de inclusión posteriores.",
       "Lo verifiqué contra un cálculo exacto, un muestreador escrito por separado y una copia corregida del paquete, y propuse una corrección por reponderación para los análisis ya hechos.",
