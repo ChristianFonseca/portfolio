@@ -60,6 +60,38 @@ export const researchEn = [
     ],
     tech: ["PyTorch", "MONAI", "FastAPI", "Python", "React", "TypeScript", "nibabel", "NumPy", "SciPy", "Vite"],
   },
+  {
+    title: "Auditing Bayesian Software for Environmental Exposure Mixtures",
+    description:
+      "Independent audit of bkmr, the R package for Bayesian kernel machine regression (BKMR) of environmental exposure mixtures, and of its multi-outcome extension.",
+    institution: "",
+    institutionUrl: "",
+    department: "",
+    departmentUrl: "",
+    startDate: "2026-08",
+    endDate: "",
+    images: [],
+    bullets: [
+      "Derived that the acceptance ratio of the variable-selection step has an inverted term, so the sampler down-weights the model with no exposures by a factor of 4 (up to 9 with hierarchical selection) and inflates posterior inclusion probabilities.",
+      "Verified it against an exact calculation, a separately written sampler and a corrected copy of the package, and gave a reweighting correction for analyses already run.",
+      "Showed that in multi-outcome BKMR, outcomes without signal can remove exposures with real effects through a shared inclusion indicator.",
+      "The fix was merged into the development version of bkmr (0.2.2.9000), with credit in the package NEWS and in GitHub issue #43.",
+      "Two manuscripts: a Matters Arising submitted to Environmental Health and an article under review at Environmetrics; code and run results are on Zenodo.",
+    ],
+    tech: ["R", "bkmr", "Python", "NumPy", "SciPy", "pytest", "mypy", "Monte Carlo Simulation", "Bayesian Model Comparison"],
+    papers: [
+      {
+        name: "The Variable-Selection Step of the bkmr Software Inflates Posterior Inclusion Probabilities. Matters Arising, submitted to Environmental Health (2026). Code and run results (Zenodo)",
+        url: "https://doi.org/10.5281/zenodo.23488608",
+        authors: "Christian Fonseca",
+      },
+      {
+        name: "Outcomes without Signal Can Remove Exposures with Real Effects from Multi-Outcome Bayesian Kernel Machine Regression. Under review at Environmetrics (2026). Code (Zenodo)",
+        url: "https://doi.org/10.5281/zenodo.24274760",
+        authors: "Christian Fonseca",
+      },
+    ],
+  },
 ]
 
 export const researchEs = [
@@ -119,6 +151,38 @@ export const researchEs = [
     ],
     tech: ["PyTorch", "MONAI", "FastAPI", "Python", "React", "TypeScript", "nibabel", "NumPy", "SciPy", "Vite"],
   },
+  {
+    title: "Auditoría de software bayesiano para mezclas de exposiciones ambientales",
+    description:
+      "Auditoría independiente de bkmr, el paquete de R para la regresión bayesiana con máquinas de kernel (BKMR) aplicada a mezclas de exposiciones ambientales, y de su extensión para varios desenlaces.",
+    institution: "",
+    institutionUrl: "",
+    department: "",
+    departmentUrl: "",
+    startDate: "2026-08",
+    endDate: "",
+    images: [],
+    bullets: [
+      "Derivé que el cociente de aceptación del paso de selección de variables tiene un término invertido: el muestreador penaliza por un factor de 4 (hasta 9 con selección jerárquica) al modelo sin exposiciones e infla las probabilidades de inclusión posteriores.",
+      "Lo verifiqué contra un cálculo exacto, un muestreador escrito por separado y una copia corregida del paquete, y propuse una corrección por reponderación para los análisis ya hechos.",
+      "Mostré que, en BKMR con varios desenlaces, los desenlaces sin señal pueden eliminar exposiciones con efectos reales a través de un indicador de inclusión compartido.",
+      "La corrección se fusionó en la versión de desarrollo de bkmr (0.2.2.9000), con crédito en el NEWS del paquete y en el issue #43 de GitHub.",
+      "Dos manuscritos: un Matters Arising enviado a Environmental Health y un artículo en revisión en Environmetrics; el código y los resultados de las corridas están en Zenodo.",
+    ],
+    tech: ["R", "bkmr", "Python", "NumPy", "SciPy", "pytest", "mypy", "Monte Carlo Simulation", "Bayesian Model Comparison"],
+    papers: [
+      {
+        name: "The Variable-Selection Step of the bkmr Software Inflates Posterior Inclusion Probabilities. Matters Arising, enviado a Environmental Health (2026). Código y resultados (Zenodo)",
+        url: "https://doi.org/10.5281/zenodo.23488608",
+        authors: "Christian Fonseca",
+      },
+      {
+        name: "Outcomes without Signal Can Remove Exposures with Real Effects from Multi-Outcome Bayesian Kernel Machine Regression. En revisión en Environmetrics (2026). Código (Zenodo)",
+        url: "https://doi.org/10.5281/zenodo.24274760",
+        authors: "Christian Fonseca",
+      },
+    ],
+  },
 ]
 
-export const researchData = { en: { items: researchEn }, es: { items: researchEs } }
+export const researchData ={ en: { items: researchEn }, es: { items: researchEs } }

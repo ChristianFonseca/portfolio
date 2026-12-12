@@ -1,0 +1,112 @@
+// Añade a /research la auditoría de bkmr (diciembre 2026), idempotente:
+//  - Proyectos de investigación: el proyecto de bkmr, tomado de research-data.mjs (se añade
+//    al final si no hay uno con ese título; si ya existe, no se toca lo editado en el admin).
+//  - Trayectoria: el fix fusionado en bkmr 0.2.2.9000 con crédito en su NEWS (2026-12).
+//  - Perfil académico: la línea de investigación de computación bayesiana y auditoría.
+// Los manuscritos en revisión NO van a la sección de publicaciones (solo revisadas por pares).
+// Antes de cambiar una sección guarda una revisión, igual que el admin.
+// Uso: DATABASE_URL=... node scripts/add-bkmr-research-2026-12.mjs   (base de datos)
+//      node scripts/add-bkmr-research-2026-12.mjs --static          (lib/content/static-data.json)
+import { researchEn, researchEs } from "./research-data.mjs"
+
+const PROJECT = {
+  en: researchEn.find((p) => p.title === "Auditing Bayesian Software for Environmental Exposure Mixtures"),
+  es: researchEs.find((p) => p.title === "Auditoría de software bayesiano para mezclas de exposiciones ambientales"),
+}
+if (!PROJECT.en || !PROJECT.es) throw new Error("falta el proyecto de bkmr en research-data.mjs")
+
+const TIMELINE = {
+  date: "2026-12",
+  en: "Sampler error I found in the R package **bkmr** fixed in its development version, with credit in the package NEWS.",
+  es: "Corregido en la versión de desarrollo del paquete de R **bkmr** el error del muestreador que encontré, con crédito en su NEWS.",
+}
+
+const INTEREST = {
+  en: "Bayesian computation & auditing of statistical software",
+  es: "Computación bayesiana y auditoría de software estadístico",
+}
+
+const PATCHES = {
+  "research-projects"(data) {
+    const done = []
+    for (const loc of ["en", "es"]) {
+      const d = data[loc]
+      if (!d) continue
+      d.items ??= []
+      // Cualquiera de los dos títulos cuenta: el admin pudo copiar uno al otro idioma
+      if (d.items.some((i) => i.title === PROJECT.en.title || i.title === PROJECT.es.title)) continue
+      d.items.push(structuredClone(PROJECT[loc]))
+      done.push(`${loc}: proyecto bkmr`)
+    }
+    return done
+  },
+  timeline(data) {
+    const done = []
+    for (const loc of ["en", "es"]) {
+      const d = data[loc]
+      if (!d) continue
+      d.items ??= []
+      if (d.items.some((i) => /\*\*bkmr\*\*/.test(i.text))) continue
+      d.items.push({ date: TIMELINE.date, text: TIMELINE[loc] })
+      done.push(`${loc}: hito bkmr`)
+    }
+    return done
+  },
+  "academic-profile"(data) {
+    const done = []
+    for (const loc of ["en", "es"]) {
+      const d = data[loc]
+      if (!d) continue
+      d.interests ??= []
+      if (d.interests.includes(INTEREST[loc])) continue
+      d.interests.push(INTEREST[loc])
+      done.push(`${loc}: línea de investigación`)
+    }
+    return done
+  },
+}
+
+if (process.argv.includes("--static")) {
+  const { readFileSync, writeFileSync } = await import("node:fs")
+  const { fileURLToPath } = await import("node:url")
+  const file = fileURLToPath(new URL("../lib/content/static-data.json", import.meta.url))
+  const raw = readFileSync(file, "utf8")
+  const json = JSON.parse(raw)
+  for (const [slug, patch] of Object.entries(PATCHES)) {
+    const section = json.sections.find((s) => s.slug === slug)
+    const done = section ? patch(section.data) : []
+    console.log(`${slug}: ${done.length ? done.join("; ") : "sin cambios"}`)
+  }
+  // Conserva el fin de línea del archivo (CRLF en este repo)
+  let out = JSON.stringify(json, null, 2) + (raw.endsWith("\n") ? "\n" : "")
+  if (raw.includes("\r\n")) out = out.replace(/\r?\n/g, "\r\n")
+  writeFileSync(file, out)
+} else {
+  const { default: postgres } = await import("postgres")
+  const { DATABASE_URL } = process.env
+  if (!DATABASE_URL) {
+    console.error("Falta DATABASE_URL")
+    process.exit(1)
+  }
+  const sql = postgres(DATABASE_URL, { max: 1, connect_timeout: 10 })
+  for (const [slug, patch] of Object.entries(PATCHES)) {
+    const rows = await sql`select id, data from sections where slug = ${slug}`
+    if (!rows.length) {
+      console.log(`${slug}: no existe en la base (la web usa static-data.json), se omite`)
+      continue
+    }
+    const { id, data } = rows[0]
+    const next = structuredClone(data)
+    const done = patch(next)
+    if (!done.length) {
+      console.log(`${slug}: sin cambios`)
+      continue
+    }
+    await sql.begin(async (tx) => {
+      await tx`insert into section_revisions (section_id, data, saved_by) values (${id}, ${tx.json(data)}, 'script:add-bkmr-research-2026-12')`
+      await tx`update sections set data = ${tx.json(next)}, updated_at = now() where id = ${id}`
+    })
+    console.log(`${slug}: ${done.join("; ")} (revisión previa guardada)`)
+  }
+  await sql.end()
+}
