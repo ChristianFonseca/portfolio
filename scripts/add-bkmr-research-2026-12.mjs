@@ -1,6 +1,7 @@
 // Añade a /research la auditoría de bkmr (diciembre 2026), idempotente:
 //  - Proyectos de investigación: el proyecto de bkmr, tomado de research-data.mjs (se añade
-//    al final si no hay uno con ese título; si ya existe, no se toca lo editado en el admin).
+//    si no hay uno con ese título; si ya existe, no se toca lo editado en el admin), y la
+//    lista queda con lo más reciente primero.
 //  - Trayectoria: el fix fusionado en bkmr 0.2.2.9000 con crédito en su NEWS (2026-12).
 //  - Perfil académico: la línea de investigación de computación bayesiana y auditoría.
 // Los manuscritos en revisión NO van a la sección de publicaciones (solo revisadas por pares).
@@ -14,6 +15,18 @@ const PROJECT = {
   es: researchEs.find((p) => p.title === "Auditoría de software bayesiano para mezclas de exposiciones ambientales"),
 }
 if (!PROJECT.en || !PROJECT.es) throw new Error("falta el proyecto de bkmr en research-data.mjs")
+
+// Orden de "Proyectos de investigación": bkmr, NeuroVision, BCI (UTEC, 2016) y robot minero (UNI, 2014)
+const ORDER = [
+  (t) => t === PROJECT.en.title || t === PROJECT.es.title,
+  (t) => t.startsWith("NeuroVision"),
+  (t) => t === "Brain-Computer Interface" || t === "Interfaz Cerebro-Computadora",
+  (t) => t === "Mining Robot" || t === "Robot Minero",
+]
+const projectRank = (title) => {
+  const i = ORDER.findIndex((match) => match(title))
+  return i < 0 ? ORDER.length : i
+}
 
 const TIMELINE = {
   date: "2026-12",
@@ -34,9 +47,14 @@ const PATCHES = {
       if (!d) continue
       d.items ??= []
       // Cualquiera de los dos títulos cuenta: el admin pudo copiar uno al otro idioma
-      if (d.items.some((i) => i.title === PROJECT.en.title || i.title === PROJECT.es.title)) continue
-      d.items.push(structuredClone(PROJECT[loc]))
-      done.push(`${loc}: proyecto bkmr`)
+      if (!d.items.some((i) => i.title === PROJECT.en.title || i.title === PROJECT.es.title)) {
+        d.items.push(structuredClone(PROJECT[loc]))
+        done.push(`${loc}: proyecto bkmr`)
+      }
+      // Lo más reciente primero; un proyecto que no está en la lista conserva su orden relativo al final
+      const before = d.items.map((i) => i.title).join("\n")
+      d.items.sort((a, b) => projectRank(a.title) - projectRank(b.title))
+      if (d.items.map((i) => i.title).join("\n") !== before) done.push(`${loc}: orden (lo más reciente primero)`)
     }
     return done
   },
