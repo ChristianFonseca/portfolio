@@ -7,6 +7,7 @@ import { BubbleCard } from "@/components/bubble-card"
 import { ProjectsSection } from "@/components/projects-section"
 import { ResearchSection } from "@/components/research-section"
 import { ExperienceAccordion } from "@/components/experience-accordion"
+import { EducationTimeline } from "@/components/education-timeline"
 import { ApproachSection } from "@/components/approach-section"
 import { ThemedBackground } from "@/components/themed-background"
 import { Button } from "@/components/ui/button"
@@ -252,25 +253,9 @@ export function Landing({
 
       {/* Formación: la misma sección que /research (se edita en Perfil académico) */}
       {education.visible && education.data.items.length > 0 && (
-        <section id="education" className="py-20 px-6">
-          <div className="max-w-6xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-bold text-center mb-16 floating-element bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-              {education.title || (locale === "es" ? "Formación" : "Education")}
-            </h2>
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {education.data.items.map((item) => (
-                <BubbleCard key={`${item.degree}-${item.years}`} className="glow-effect flex h-full flex-col">
-                  <GraduationCap aria-hidden className="mb-4 h-7 w-7 text-primary" strokeWidth={1.75} />
-                  <h3 className="text-lg font-semibold leading-snug text-primary">{item.degree}</h3>
-                  {item.place && <p className="mt-2 text-muted-foreground">{item.place}</p>}
-                  {item.years && (
-                    <p className="mt-auto pt-4 font-mono text-sm tabular-nums text-muted-foreground">{item.years}</p>
-                  )}
-                </BubbleCard>
-              ))}
-            </div>
-          </div>
-        </section>
+        <EducationTimeline
+          section={{ ...education, title: education.title || (locale === "es" ? "Formación" : "Education") }}
+        />
       )}
 
       {/* Cómo trabajo */}
