@@ -104,7 +104,7 @@ export function Landing({
     }))
   }
 
-  const { hero, about, skills, publicProjects, researchProjects, experience, teaching, faq, approach } = content
+  const { hero, about, skills, publicProjects, researchProjects, experience, teaching, faq, approach, education } = content
 
   return (
     <main className="min-h-screen relative animate-page-fade">
@@ -249,6 +249,30 @@ export function Landing({
       {/* Experiencia y consultoría/docencia: acordeón con "abrir/cerrar todo" */}
       {experience.visible && <ExperienceAccordion id="experience" section={experience} dict={dict} />}
       {teaching.visible && <ExperienceAccordion id="teaching" section={teaching} dict={dict} />}
+
+      {/* Formación: la misma sección que /research (se edita en Perfil académico), con la
+          línea de tiempo de Experiencia; cada estudio con detalle o cursos se abre */}
+      {education.visible && education.data.items.length > 0 && (
+        <ExperienceAccordion
+          id="education"
+          dict={dict}
+          tagsLabel={dict.education.coursework}
+          section={{
+            title: education.title || dict.nav.education,
+            visible: true,
+            data: {
+              items: education.data.items.map((e) => ({
+                role: e.degree,
+                org: e.place,
+                period: e.years,
+                current: e.current,
+                bullets: e.details,
+                tech: e.courses,
+              })),
+            },
+          }}
+        />
+      )}
 
       {/* Cómo trabajo */}
       {approach.visible && approach.data.items.length > 0 && <ApproachSection section={approach} dict={dict} />}

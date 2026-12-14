@@ -18,6 +18,7 @@ export const KB_SOURCES = [
   { key: "languages", name: "Idiomas", locked: false },
   { key: "experience", name: "Experiencia", locked: false },
   { key: "teaching", name: "Docencia", locked: false },
+  { key: "education", name: "Formación", locked: false },
   { key: "projects", name: "Proyectos públicos", locked: false },
   { key: "research", name: "Proyectos de investigación", locked: false },
   { key: "approach", name: "Cómo trabajo (principios)", locked: false },
@@ -170,6 +171,25 @@ export async function buildKnowledgeBase(): Promise<KnowledgeBase> {
     content.teaching.data.items.length,
     content.teaching.visible ? formatExperience(content.teaching.data) : "",
     content.teaching.title,
+  )
+
+  // Formación: la misma sección del perfil académico (/research y la landing)
+  const education = content.education.visible ? content.education.data.items : []
+  add(
+    "education",
+    education.length,
+    education
+      .map((e) =>
+        [
+          `- ${e.degree}${e.place ? ` — ${e.place}` : ""}${e.years ? ` (${e.years})` : ""}`,
+          ...e.details.map((d) => `  - ${d}`),
+          e.courses.length ? `  - Relevant coursework: ${e.courses.join(", ")}` : "",
+        ]
+          .filter(Boolean)
+          .join("\n"),
+      )
+      .join("\n"),
+    content.education.title || "Education",
   )
 
   // Un bloque con título por proyecto, no una línea. Con cada proyecto en una sola línea

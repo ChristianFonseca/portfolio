@@ -15,6 +15,7 @@ import type {
   ProjectsData,
   PublicationsData,
   ResearchData,
+  SectionEntry,
   SectionRecord,
   SkillsData,
   TimelineData,
@@ -82,8 +83,22 @@ function buildContent(rows: SectionRecord[], locale: Locale): LandingContent {
     publications: entry<PublicationsData>("publications"),
     citations: entry<CitationsData>("citations"),
     timeline: entry<TimelineData>("timeline"),
-    education: entry<EducationData>("education"),
+    education: withEducationDefaults(entry<EducationData>("education")),
   }
+}
+
+// withDefaults es superficial: un estudio guardado antes de los campos opcionales
+// (en curso, detalle, cursos) llegaría sin ellos. Se completan aquí, una sola vez.
+function withEducationDefaults(e: SectionEntry<EducationData>): SectionEntry<EducationData> {
+  const items = (e.data.items ?? []).map((i) => ({
+    ...i,
+    place: i.place ?? "",
+    years: i.years ?? "",
+    current: i.current ?? false,
+    details: i.details ?? [],
+    courses: i.courses ?? [],
+  }))
+  return { ...e, data: { ...e.data, items } }
 }
 
 export const getContent = unstable_cache(

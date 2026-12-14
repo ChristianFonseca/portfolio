@@ -2789,28 +2789,98 @@
         "en": {
           "items": [
             {
+              "degree": "Master in Artificial Intelligence (in progress)",
+              "place": "Universidad Nacional de Ingeniería, Peru",
+              "years": "2025 – 2027",
+              "current": true,
+              "details": [
+                "Thesis: Tiny recursive neural networks with adaptive halting for efficient biosignal classification on low-cost microcontrollers"
+              ],
+              "courses": [
+                "Machine Learning",
+                "Neural Networks and Deep Learning",
+                "Reinforcement Learning",
+                "Computer Vision",
+                "Natural Language Processing",
+                "Embedded and Real-Time Systems",
+                "Big Data"
+              ]
+            },
+            {
               "degree": "BSc in Mechatronics Engineering",
               "place": "Universidad Nacional de Ingeniería, Peru",
-              "years": "2011 – 2015"
+              "years": "2011 – 2015",
+              "current": false,
+              "details": [
+                "Thesis: Effect of online payload estimation on the slip constraint of a mobile manipulator with predictive control"
+              ],
+              "courses": [
+                "Autonomous Robots",
+                "Digital Control",
+                "Advanced Control",
+                "Artificial Intelligence",
+                "Signal Processing",
+                "Image Processing",
+                "Embedded Systems",
+                "Real-Time Systems"
+              ]
             },
             {
               "degree": "Diploma in Advanced Computing",
               "place": "Centre for Development of Advanced Computing (C-DAC), India",
-              "years": "2015"
+              "years": "2015",
+              "current": false,
+              "details": [],
+              "courses": []
             }
           ]
         },
         "es": {
           "items": [
             {
+              "degree": "Maestría en Inteligencia Artificial (en curso)",
+              "place": "Universidad Nacional de Ingeniería, Peru",
+              "years": "2025 – 2027",
+              "current": true,
+              "details": [
+                "Tesis: Redes recursivas diminutas con parada adaptativa para la clasificación eficiente de bioseñales en microcontroladores de bajo costo"
+              ],
+              "courses": [
+                "Machine Learning",
+                "Redes Neuronales y Aprendizaje Profundo",
+                "Aprendizaje por Refuerzo",
+                "Visión por Computador",
+                "Procesamiento del Lenguaje Natural",
+                "Sistemas Embebidos y en Tiempo Real",
+                "Big Data"
+              ]
+            },
+            {
               "degree": "Ingeniería Mecatrónica",
               "place": "Universidad Nacional de Ingeniería, Peru",
-              "years": "2011 – 2015"
+              "years": "2011 – 2015",
+              "current": false,
+              "details": [
+                "Tesis: Efecto de la estimación de carga en línea en la restricción de deslizamiento de un manipulador móvil con control predictivo"
+              ],
+              "courses": [
+                "Robots Autónomos",
+                "Control Digital",
+                "Control Avanzado",
+                "Inteligencia Artificial",
+                "Procesamiento de Señales",
+                "Procesamiento de Imágenes",
+                "Sistemas Embebidos",
+                "Sistemas en Tiempo Real"
+              ]
             },
             {
               "degree": "Diploma en Computación Avanzada",
               "place": "Centre for Development of Advanced Computing (C-DAC), India",
-              "years": "2015"
+              "years": "2015",
+              "current": false,
+              "details": [],
+              "courses": []
             }
           ]
         }

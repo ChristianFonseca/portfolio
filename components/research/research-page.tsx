@@ -994,6 +994,12 @@ function Education({ c }: { c: Ctx }) {
           <div>
             <p className="font-semibold">{e.degree}</p>
             {e.place && <p className="text-[var(--ink-2)]">{e.place}</p>}
+            {/* Detalle (tesis, enfoque); los cursos solo van en la landing */}
+            {e.details.map((d) => (
+              <p key={d} className="mt-1 text-[0.9rem] leading-snug text-[var(--ink-3)]">
+                {d}
+              </p>
+            ))}
           </div>
           <span className="font-mono text-[0.8125rem] tabular-nums text-[var(--ink-3)]">{e.years}</span>
         </li>
