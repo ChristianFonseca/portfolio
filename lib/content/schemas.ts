@@ -222,6 +222,11 @@ export const educationSchema = z.object({
         degree: z.string().min(1).max(160),
         place: z.string().max(200).default(""),
         years: z.string().max(40).default(""),
+        // En curso: punto y badge resaltados, como el puesto actual de Experiencia
+        current: z.boolean().default(false),
+        // Detalle opcional (tesis, enfoque) y cursos relevantes: la fila se abre como en Experiencia
+        details: z.array(z.string().min(1).max(400)).max(8).default([]),
+        courses: z.array(z.string().min(1).max(80)).max(16).default([]),
       }),
     )
     .max(20),

@@ -5,7 +5,7 @@ import type React from "react"
 import { useState, useEffect } from "react"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
-import { Menu, X, Home, User, Briefcase, Code, Compass, Mail, Languages, BookOpen } from "lucide-react"
+import { Menu, X, Home, User, Briefcase, Code, Compass, Mail, Languages, BookOpen, GraduationCap } from "lucide-react"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { BrandLogo } from "@/components/brand-logo"
 import { ModeSwitch } from "@/components/mode-switch"
@@ -47,6 +47,7 @@ export function Navigation({ locale, dict }: { locale: Locale; dict: Dictionary 
     { icon: User, label: dict.nav.profile, href: "#profile" },
     { icon: Code, label: dict.nav.projects, href: "#public-projects" },
     { icon: Briefcase, label: dict.nav.experience, href: "#experience" },
+    { icon: GraduationCap, label: dict.nav.education, href: "#education" },
     { icon: Compass, label: dict.nav.approach, href: "#approach" },
     { icon: Mail, label: dict.nav.contact, href: "#contact" },
     { icon: BookOpen, label: dict.nav.blog, href: locale === "es" ? "/es/blog" : "/blog" },
@@ -61,13 +62,13 @@ export function Navigation({ locale, dict }: { locale: Locale; dict: Dictionary 
       <Link
         href={locale === "es" ? "/es" : "/"}
         aria-label="Christian Fonseca"
-        className="fixed top-6 left-6 z-[100] md:hidden"
+        className="fixed top-6 left-6 z-[100] xl:hidden"
       >
         <BrandLogo variant="simbolo" className="h-10 w-auto drop-shadow-[0_0_12px_rgba(168,85,247,0.4)]" />
       </Link>
 
       {/* Mobile: toggles de tema/idioma + botón de menú */}
-      <div className="fixed top-6 right-6 z-[100] flex items-center gap-2 md:hidden">
+      <div className="fixed top-6 right-6 z-[100] flex items-center gap-2 xl:hidden">
         <ThemeToggle />
         <Link
           href={otherLocaleHref}
@@ -89,7 +90,7 @@ export function Navigation({ locale, dict }: { locale: Locale; dict: Dictionary 
         </Button>
       </div>
 
-      <div className="hidden md:block fixed top-0 left-0 right-0 z-50 h-24">
+      <div className="hidden xl:block fixed top-0 left-0 right-0 z-50 h-24">
         <div className="absolute inset-0 bg-background/40 [backdrop-filter:blur(8px)]" />
         {/* Lockup de marca a la izquierda */}
         <Link
@@ -108,8 +109,8 @@ export function Navigation({ locale, dict }: { locale: Locale; dict: Dictionary 
                 onClick={(e) => handleNavClick(e, item.href)}
                 className="flex items-center space-x-2 text-sm font-medium text-muted-foreground hover:text-primary transition-colors"
               >
-                {/* Sin iconos por debajo de xl: así cabe el interruptor de vista */}
-                <item.icon className="hidden h-4 w-4 xl:block" />
+                {/* Sin iconos por debajo de 2xl: con ocho secciones no caben junto al logo y el interruptor de vista */}
+                <item.icon className="hidden h-4 w-4 2xl:block" />
                 <span>{item.label}</span>
               </a>
             ))}
@@ -130,7 +131,7 @@ export function Navigation({ locale, dict }: { locale: Locale; dict: Dictionary 
 
       {/* Mobile Navigation Overlay */}
       {isOpen && (
-        <div className="fixed inset-0 z-[90] md:hidden">
+        <div className="fixed inset-0 z-[90] xl:hidden">
           <div className="absolute inset-0 bg-background/95 backdrop-blur-md" onClick={() => setIsOpen(false)} />
           <nav className="absolute top-24 right-6 left-6 bg-card/95 backdrop-blur-lg border-2 border-primary/50 rounded-2xl p-6 shadow-2xl shadow-primary/20">
             <ModeSwitch locale={locale} active="engineering" className="mb-4" />

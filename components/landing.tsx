@@ -7,7 +7,6 @@ import { BubbleCard } from "@/components/bubble-card"
 import { ProjectsSection } from "@/components/projects-section"
 import { ResearchSection } from "@/components/research-section"
 import { ExperienceAccordion } from "@/components/experience-accordion"
-import { EducationTimeline } from "@/components/education-timeline"
 import { ApproachSection } from "@/components/approach-section"
 import { ThemedBackground } from "@/components/themed-background"
 import { Button } from "@/components/ui/button"
@@ -251,10 +250,27 @@ export function Landing({
       {experience.visible && <ExperienceAccordion id="experience" section={experience} dict={dict} />}
       {teaching.visible && <ExperienceAccordion id="teaching" section={teaching} dict={dict} />}
 
-      {/* Formación: la misma sección que /research (se edita en Perfil académico) */}
+      {/* Formación: la misma sección que /research (se edita en Perfil académico), con la
+          línea de tiempo de Experiencia; cada estudio con detalle o cursos se abre */}
       {education.visible && education.data.items.length > 0 && (
-        <EducationTimeline
-          section={{ ...education, title: education.title || (locale === "es" ? "Formación" : "Education") }}
+        <ExperienceAccordion
+          id="education"
+          dict={dict}
+          tagsLabel={dict.education.coursework}
+          section={{
+            title: education.title || dict.nav.education,
+            visible: true,
+            data: {
+              items: education.data.items.map((e) => ({
+                role: e.degree,
+                org: e.place,
+                period: e.years,
+                current: e.current,
+                bullets: e.details,
+                tech: e.courses,
+              })),
+            },
+          }}
         />
       )}
 

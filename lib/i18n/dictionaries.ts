@@ -11,6 +11,7 @@ export const dictionaries = {
       profile: "Profile",
       projects: "Projects",
       experience: "Experience",
+      education: "Education",
       approach: "How I work",
       blog: "Blog",
       contact: "Contact",
@@ -22,6 +23,9 @@ export const dictionaries = {
       chatCtaLabel: "Ask Syn, Christian's AI assistant",
       downloadCV: "Download CV",
       now: "Now",
+    },
+    education: {
+      coursework: "Relevant coursework",
     },
     experience: {
       expandAll: "Expand all",
@@ -136,6 +140,7 @@ export const dictionaries = {
       profile: "Perfil",
       projects: "Proyectos",
       experience: "Experiencia",
+      education: "Formación",
       approach: "Cómo trabajo",
       blog: "Blog",
       contact: "Contacto",
@@ -145,6 +150,9 @@ export const dictionaries = {
       chatCtaLabel: "Pregúntale a Syn, el asistente de IA de Christian",
       downloadCV: "Descargar CV",
       now: "Ahora",
+    },
+    education: {
+      coursework: "Cursos relevantes",
     },
     experience: {
       expandAll: "Abrir todo",

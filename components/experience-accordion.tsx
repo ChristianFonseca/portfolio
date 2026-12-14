@@ -11,19 +11,24 @@ type Item = ExperienceData["items"][number]
 // Línea de tiempo plegable. El detalle de cada puesto sigue en el HTML aunque esté
 // cerrado (Google lo indexa igual); cerrado queda `inert` para el teclado y los
 // lectores de pantalla. Abre el primero por defecto: el puesto actual.
+// También la usa Formación: una fila sin detalle ni etiquetas queda fija, sin flecha.
 export function ExperienceAccordion({
   id,
   section,
   dict,
+  tagsLabel,
 }: {
   id: string
   section: SectionEntry<ExperienceData>
   dict: Dictionary
+  /** Título opcional sobre las etiquetas (ej. "Cursos relevantes"); sin él van solas, como las tecnologías */
+  tagsLabel?: string
 }) {
   const items = section.data.items
   const baseId = useId()
-  const [open, setOpen] = useState<Set<number>>(() => new Set(items.length ? [0] : []))
-  const allOpen = items.length > 0 && open.size === items.length
+  const expandable = items.flatMap((item, i) => (item.bullets.length || item.tech.length ? [i] : []))
+  const [open, setOpen] = useState<Set<number>>(() => new Set(expandable[0] === 0 ? [0] : []))
+  const allOpen = expandable.length > 0 && expandable.every((i) => open.has(i))
 
   const toggle = (i: number) =>
     setOpen((prev) => {
@@ -40,12 +45,12 @@ export function ExperienceAccordion({
           {section.title}
         </h2>
 
-        {items.length > 1 && (
+        {expandable.length > 1 && (
           <div className="mb-4 flex justify-end">
             <button
               type="button"
-              onClick={() => setOpen(allOpen ? new Set() : new Set(items.map((_, i) => i)))}
-              aria-controls={items.map((_, i) => `${baseId}-panel-${i}`).join(" ")}
+              onClick={() => setOpen(allOpen ? new Set() : new Set(expandable))}
+              aria-controls={expandable.map((i) => `${baseId}-panel-${i}`).join(" ")}
               data-track={`experience:${allOpen ? "collapse" : "expand"}-all:${id}`}
               className="inline-flex items-center gap-2 rounded-full border border-border bg-card/60 px-4 py-2 text-sm font-medium text-muted-foreground backdrop-blur-sm transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
@@ -65,6 +70,7 @@ export function ExperienceAccordion({
               buttonId={`${baseId}-button-${i}`}
               panelId={`${baseId}-panel-${i}`}
               currentLabel={dict.experience.current}
+              tagsLabel={tagsLabel}
             />
           ))}
         </ol>
@@ -80,6 +86,7 @@ function Row({
   buttonId,
   panelId,
   currentLabel,
+  tagsLabel,
 }: {
   item: Item
   open: boolean
@@ -87,7 +94,29 @@ function Row({
   buttonId: string
   panelId: string
   currentLabel: string
+  tagsLabel?: string
 }) {
+  const hasDetail = item.bullets.length > 0 || item.tech.length > 0
+  const heading = (
+    <>
+      <span className="min-w-0 flex-1">
+        <span className="block text-base font-semibold text-primary md:text-lg">{item.role}</span>
+        <span className="block text-sm font-medium text-foreground md:text-base">{item.org}</span>
+        <span className="mt-1 block text-xs font-medium text-primary/80 sm:hidden">{item.period}</span>
+        {/* El badge relleno solo lo distingue la vista */}
+        {item.current && <span className="sr-only"> · {currentLabel}</span>}
+      </span>
+      <span className="hidden shrink-0 text-right sm:block">
+        {item.current ? (
+          <Badge className="bg-primary text-primary-foreground">{item.period}</Badge>
+        ) : (
+          <Badge variant="outline" className="border-primary/60 text-primary">
+            {item.period}
+          </Badge>
+        )}
+      </span>
+    </>
+  )
   return (
     <li className="relative pl-9 xl:pl-0">
       {/* Punto de la línea de tiempo: relleno y con brillo si es el puesto actual. En xl
@@ -105,40 +134,34 @@ function Row({
           open ? "border-primary/30" : "border-border hover:border-primary/20"
         }`}
       >
-        <h3>
-          <button
-            type="button"
-            id={buttonId}
-            aria-expanded={open}
-            aria-controls={panelId}
-            onClick={onToggle}
-            className="group flex w-full items-center gap-4 rounded-2xl px-5 py-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary md:px-6"
-          >
-            <span className="min-w-0 flex-1">
-              <span className="block text-base font-semibold text-primary md:text-lg">{item.role}</span>
-              <span className="block text-sm font-medium text-foreground md:text-base">{item.org}</span>
-              <span className="mt-1 block text-xs font-medium text-primary/80 sm:hidden">{item.period}</span>
-              {/* El badge relleno solo lo distingue la vista */}
-              {item.current && <span className="sr-only"> · {currentLabel}</span>}
-            </span>
-            <span className="hidden shrink-0 text-right sm:block">
-              {item.current ? (
-                <Badge className="bg-primary text-primary-foreground">{item.period}</Badge>
-              ) : (
-                <Badge variant="outline" className="border-primary/60 text-primary">
-                  {item.period}
-                </Badge>
-              )}
-            </span>
-            <ChevronDown
-              aria-hidden
-              className={`h-5 w-5 shrink-0 text-muted-foreground transition-transform duration-300 group-hover:text-primary motion-reduce:transition-none ${
-                open ? "rotate-180" : ""
-              }`}
-            />
-          </button>
-        </h3>
+        {hasDetail ? (
+          <h3>
+            <button
+              type="button"
+              id={buttonId}
+              aria-expanded={open}
+              aria-controls={panelId}
+              onClick={onToggle}
+              className="group flex w-full items-center gap-4 rounded-2xl px-5 py-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary md:px-6"
+            >
+              {heading}
+              <ChevronDown
+                aria-hidden
+                className={`h-5 w-5 shrink-0 text-muted-foreground transition-transform duration-300 group-hover:text-primary motion-reduce:transition-none ${
+                  open ? "rotate-180" : ""
+                }`}
+              />
+            </button>
+          </h3>
+        ) : (
+          <h3 className="flex w-full items-center gap-4 px-5 py-4 md:px-6">
+            {heading}
+            {/* Hueco de la flecha: las fechas quedan en la misma columna que las filas que se abren */}
+            <span aria-hidden className="h-5 w-5 shrink-0" />
+          </h3>
+        )}
         {/* grid-rows 0fr→1fr anima la altura real sin medirla */}
+        {hasDetail && (
         <div
           id={panelId}
           role="region"
@@ -158,8 +181,13 @@ function Row({
                   </li>
                 ))}
               </ul>
+              {item.tech.length > 0 && tagsLabel && (
+                <p className={`${item.bullets.length ? "mt-4" : ""} text-xs font-semibold uppercase tracking-wide text-muted-foreground`}>
+                  {tagsLabel}
+                </p>
+              )}
               {item.tech.length > 0 && (
-                <div className="mt-4 flex flex-wrap gap-2">
+                <div className={`${tagsLabel ? "mt-2" : "mt-4"} flex flex-wrap gap-2`}>
                   {item.tech.map((tech) => (
                     <Badge key={tech} variant="secondary" className="text-xs">
                       {tech}
@@ -170,6 +198,7 @@ function Row({
             </div>
           </div>
         </div>
+        )}
       </div>
     </li>
   )

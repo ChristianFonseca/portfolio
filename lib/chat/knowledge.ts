@@ -178,7 +178,17 @@ export async function buildKnowledgeBase(): Promise<KnowledgeBase> {
   add(
     "education",
     education.length,
-    education.map((e) => `- ${e.degree}${e.place ? ` — ${e.place}` : ""}${e.years ? ` (${e.years})` : ""}`).join("\n"),
+    education
+      .map((e) =>
+        [
+          `- ${e.degree}${e.place ? ` — ${e.place}` : ""}${e.years ? ` (${e.years})` : ""}`,
+          ...e.details.map((d) => `  - ${d}`),
+          e.courses.length ? `  - Relevant coursework: ${e.courses.join(", ")}` : "",
+        ]
+          .filter(Boolean)
+          .join("\n"),
+      )
+      .join("\n"),
     content.education.title || "Education",
   )
 

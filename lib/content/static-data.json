@@ -2791,17 +2791,38 @@
             {
               "degree": "Master in Artificial Intelligence (in progress)",
               "place": "Universidad Nacional de Ingeniería, Peru",
-              "years": "2025 – 2027"
+              "years": "2025 – 2027",
+              "current": true,
+              "details": [
+                "Thesis (in preparation) on whether tiny networks that repeat one shared block, and stop early when confident, classify biosignals more efficiently on low-cost microcontrollers."
+              ],
+              "courses": [
+                "Machine Learning",
+                "Neural Networks and Deep Learning",
+                "Reinforcement Learning",
+                "Computer Vision",
+                "Natural Language Processing",
+                "Embedded and Real-Time Systems",
+                "Big Data"
+              ]
             },
             {
               "degree": "BSc in Mechatronics Engineering",
               "place": "Universidad Nacional de Ingeniería, Peru",
-              "years": "2011 – 2015"
+              "years": "2011 – 2015",
+              "current": false,
+              "details": [
+                "Thesis for the Mechatronics Engineer professional title (in preparation): effect of online payload estimation on the slip constraint of a mobile manipulator with predictive control."
+              ],
+              "courses": []
             },
             {
               "degree": "Diploma in Advanced Computing",
               "place": "Centre for Development of Advanced Computing (C-DAC), India",
-              "years": "2015"
+              "years": "2015",
+              "current": false,
+              "details": [],
+              "courses": []
             }
           ]
         },
@@ -2810,17 +2831,38 @@
             {
               "degree": "Maestría en Inteligencia Artificial (en curso)",
               "place": "Universidad Nacional de Ingeniería, Peru",
-              "years": "2025 – 2027"
+              "years": "2025 – 2027",
+              "current": true,
+              "details": [
+                "Tesis (en preparación) sobre si redes diminutas que repiten un bloque y se detienen a tiempo clasifican bioseñales con más eficiencia en microcontroladores de bajo costo."
+              ],
+              "courses": [
+                "Machine Learning",
+                "Redes Neuronales y Aprendizaje Profundo",
+                "Aprendizaje por Refuerzo",
+                "Visión por Computador",
+                "Procesamiento del Lenguaje Natural",
+                "Sistemas Embebidos y en Tiempo Real",
+                "Big Data"
+              ]
             },
             {
               "degree": "Ingeniería Mecatrónica",
               "place": "Universidad Nacional de Ingeniería, Peru",
-              "years": "2011 – 2015"
+              "years": "2011 – 2015",
+              "current": false,
+              "details": [
+                "Tesis para el título profesional de Ingeniero Mecatrónico (en preparación): efecto de la estimación de carga en línea en la restricción de deslizamiento de un manipulador móvil con control predictivo."
+              ],
+              "courses": []
             },
             {
               "degree": "Diploma en Computación Avanzada",
               "place": "Centre for Development of Advanced Computing (C-DAC), India",
-              "years": "2015"
+              "years": "2015",
+              "current": false,
+              "details": [],
+              "courses": []
             }
           ]
         }
