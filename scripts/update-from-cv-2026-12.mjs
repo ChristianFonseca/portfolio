@@ -36,7 +36,9 @@ const BPC_BULLETS = {
   ],
 }
 
-const MSC = /MSc in Artificial Intelligence|Maestría en Inteligencia Artificial/
+// Solo la versión vieja (2024 – 2026, "MSc"): la maestría retomada (2025 – 2027) la agrega
+// scripts/add-master-2026-12.mjs y este script no debe quitarla si se vuelve a correr.
+const MSC = /MSc in Artificial Intelligence|Maestría en Inteligencia Artificial(?! \(en curso\))/
 const PROFILE = {
   en: { position: "Independent researcher", bio: [" I'm now pursuing an MSc in Artificial Intelligence at Universidad Nacional de Ingeniería and building", " I'm now building"] },
   es: { position: "Investigador independiente", bio: [" Hoy curso la Maestría en Inteligencia Artificial en la Universidad Nacional de Ingeniería y construyo", " Hoy construyo"] },

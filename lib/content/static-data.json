@@ -2789,6 +2789,11 @@
         "en": {
           "items": [
             {
+              "degree": "Master in Artificial Intelligence (in progress)",
+              "place": "Universidad Nacional de Ingeniería, Peru",
+              "years": "2025 – 2027"
+            },
+            {
               "degree": "BSc in Mechatronics Engineering",
               "place": "Universidad Nacional de Ingeniería, Peru",
               "years": "2011 – 2015"
@@ -2802,6 +2807,11 @@
         },
         "es": {
           "items": [
+            {
+              "degree": "Maestría en Inteligencia Artificial (en curso)",
+              "place": "Universidad Nacional de Ingeniería, Peru",
+              "years": "2025 – 2027"
+            },
             {
               "degree": "Ingeniería Mecatrónica",
               "place": "Universidad Nacional de Ingeniería, Peru",
