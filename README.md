@@ -83,6 +83,21 @@ Sin `DATABASE_URL` la web pública funciona con el contenido estático; el admin
 - El diseño de la página se elige en el admin y se puede previsualizar con `?layout=`.
 - Tiene paleta propia en tinta y papel (clase `.research` en `app/globals.css`) y favicon propio (`app/research/icon.svg`).
 
+### Citas de Google Scholar
+
+`scripts/update-citations.mjs` lee el perfil público de Scholar: citas totales y desde el año de corte, índices h e i10, citas por año y citas de cada publicación. Luego compara esos números con los de la web.
+
+1. **Revisar:** `pnpm citations`. Muestra qué cambió y no escribe nada. También lista las publicaciones que están en Scholar pero no en la web, y las que Scholar tiene duplicadas.
+2. **Actualizar:** `pnpm citations --static` escribe los cambios en `lib/content/static-data.json` (en y es). La fecha «actualizado» solo se mueve si cambió algún número. Después: rama, PR y merge a `main`.
+3. **Producción:** después del merge, en el VPS:
+   1. Se copian el script y `lib/content/static-data.json` a `/tmp/seed`, manteniendo sus carpetas.
+   2. `run-db-script.sh "scripts/update-citations.mjs --db --from-static"` pasa esos mismos números a la base, si `citations` o `publications` ya existen ahí. Antes guarda una revisión en `section_revisions`.
+   3. `docker compose up -d --build`.
+
+Si Scholar responde con un CAPTCHA, no hay que saltárselo. Guarda el perfil desde el navegador (Ctrl+S, «solo HTML») y corre `pnpm citations --html <archivo>`.
+
+Las publicaciones nuevas no se añaden solas, porque las que están en revisión no van en Publicaciones.
+
 ## Scripts de contenido
 
 Todos leen `DATABASE_URL` y son idempotentes: se pueden correr varias veces.
