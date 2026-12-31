@@ -26,7 +26,7 @@ export interface GeminiIncident {
   status: number
   detail: string
   at: string
-  context: "chat" | "translate" | "test"
+  context: "chat" | "translate" | "linkedin" | "linkedin" | "test"
   recovered: boolean
 }
 
@@ -187,7 +187,7 @@ export async function generateContent(args: {
   model: string
   fallbackModel: string | null
   body: Record<string, unknown>
-  context: "chat" | "translate"
+  context: "chat" | "translate" | "linkedin"
   /** Por llamada. Sin él no hay límite (la traducción de posts largos lo necesita así). */
   timeoutMs?: number
 }): Promise<GenerateOutcome> {

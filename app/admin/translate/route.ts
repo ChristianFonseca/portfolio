@@ -14,7 +14,9 @@ const postTranslatableSchema = z.object({
   body: z.string().max(50000),
 })
 
-const TRANSLATABLE: Record<string, z.ZodTypeAny> = { ...kindSchemas, post: postTranslatableSchema }
+const linkedinTranslatableSchema = z.object({ title: z.string().max(200), body: z.string().min(1).max(5000) })
+
+const TRANSLATABLE: Record<string, z.ZodTypeAny> = { ...kindSchemas, post: postTranslatableSchema, linkedin: linkedinTranslatableSchema }
 
 const LOCALE_NAMES: Record<string, string> = {
   en: "English",

@@ -48,7 +48,7 @@ export async function GeminiIncidentBanner() {
         )}
         {incident && (
           <p>
-            <b>El modelo {incident.model} no respondió</b> ({incident.context === "chat" ? "chat" : "traducción"}, HTTP{" "}
+            <b>El modelo {incident.model} no respondió</b> ({incident.context === "chat" ? "chat" : incident.context === "linkedin" ? "LinkedIn" : "traducción"}, HTTP{" "}
             {incident.status}, {fmtDate(incident.at)}).{" "}
             {incident.recovered
               ? `Se usó el respaldo ${incident.fallback} y la respuesta salió bien.`

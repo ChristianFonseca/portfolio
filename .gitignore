@@ -41,3 +41,6 @@ seo/
 # Utilidades locales con detalle de infraestructura (el repo es público)
 dev.ps1
 MONITORING-PLATFORM.prompt.md
+
+# Borradores de LinkedIn sin publicar (el repo es público)
+/linkedin-drafts/
