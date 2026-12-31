@@ -1,8 +1,9 @@
 import { notFound, redirect } from "next/navigation"
 import { sql } from "@/lib/db"
 import { getSessionUser } from "@/lib/auth"
-import { getContent } from "@/lib/content/queries"
 import { getAccount } from "@/lib/linkedin/client"
+import { todayLima } from "@/lib/linkedin/dates"
+import { findIdea, profileCard } from "@/lib/linkedin/sources"
 import type { LinkedinPost } from "@/lib/linkedin/types"
 import { LinkedinEditor } from "@/components/admin/linkedin-editor"
 
@@ -18,19 +19,20 @@ export default async function LinkedinPostPage({ params, searchParams }: {
   if (!Number.isInteger(id)) notFound()
 
   const [post] = await sql<LinkedinPost[]>`
-    select id::int, lang, topic, title, body, images, notes, status, linkedin_urn, error,
+    select id::int, lang, topic, idea_key, title, body, images, notes, status, linkedin_urn, error,
            coalesce(to_char(scheduled_at at time zone 'America/Lima', 'YYYY-MM-DD"T"HH24:MI'), '') as when,
            coalesce(to_char(published_at at time zone 'America/Lima', 'YYYY-MM-DD"T"HH24:MI'), '') as published
     from linkedin_posts where id = ${id}
   `
   if (!post) notFound()
-  const [others, account, es] = await Promise.all([
-    sql<{ day: string; title: string }[]>`
-      select to_char(scheduled_at at time zone 'America/Lima', 'YYYY-MM-DD') as day, title
-      from linkedin_posts where id <> ${id} and scheduled_at is not null and status <> 'failed'
+  const [others, account, card, idea] = await Promise.all([
+    sql<{ id: number; day: string; title: string }[]>`
+      select id::int, to_char(scheduled_at at time zone 'America/Lima', 'YYYY-MM-DD') as day, title
+      from linkedin_posts where id <> ${id} and scheduled_at is not null and status <> 'failed' order by scheduled_at
     `,
     getAccount(),
-    getContent("es"),
+    profileCard(),
+    post.idea_key ? findIdea(post.idea_key) : undefined,
   ])
   return (
     <LinkedinEditor
@@ -38,7 +40,9 @@ export default async function LinkedinPostPage({ params, searchParams }: {
       post={post}
       others={[...others]}
       untranslated={(await searchParams).copia === "1"}
-      profile={{ name: account?.name || es.hero.data.name, headline: es.hero.data.tagline, photo: es.hero.data.photo || "/profile.webp" }}
+      profile={{ ...card, name: account?.name || card.name }}
+      idea={idea ? { title: idea.title, angle: idea.angle } : null}
+      today={todayLima()}
     />
   )
 }

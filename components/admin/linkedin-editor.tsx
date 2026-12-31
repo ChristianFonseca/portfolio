@@ -1,13 +1,13 @@
 "use client"
 
 import { useEffect, useState, useTransition } from "react"
-import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { AlertTriangle, CalendarDays, Check, Copy, ExternalLink, Languages, Loader2, Trash2, X } from "lucide-react"
+import { AlertTriangle, ArrowLeft, CalendarDays, Check, ChevronLeft, ChevronRight, Copy, ExternalLink, Languages, Loader2, Sparkles, Trash2, Undo2, Workflow, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { ImageField } from "@/components/admin/image-field"
+import { LinkedinFigure, type FigureSpec } from "@/components/admin/linkedin-figure"
 import { LinkedinPreview, type PreviewProfile } from "@/components/admin/linkedin-preview"
 import {
   deleteLinkedinPost,
@@ -18,7 +18,7 @@ import {
   unscheduleLinkedinPost,
   type LiResult,
 } from "@/app/admin/linkedin-actions"
-import { occasionsOn } from "@/lib/linkedin/dates"
+import { addDays, longDate, occasionsOn } from "@/lib/linkedin/dates"
 import { reviewStyle } from "@/lib/linkedin/style"
 import { MAX_CHARS, MAX_IMAGES, STATUS_LABEL, TOPICS, postUrl, type LinkedinPost } from "@/lib/linkedin/types"
 
@@ -26,15 +26,14 @@ const inputClass =
   "w-full px-3 py-2 rounded-lg bg-background/50 border border-border text-sm text-foreground placeholder:text-muted-foreground/60 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all disabled:opacity-60"
 const labelClass = "mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground"
 
-const longDate = (day: string) =>
-  new Intl.DateTimeFormat("es", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(`${day}T00:00:00Z`))
-
-export function LinkedinEditor({ post, others, profile, untranslated }: {
+export function LinkedinEditor({ post, others, profile, untranslated, idea, today }: {
   post: LinkedinPost
-  others: { day: string; title: string }[]
+  others: { id: number; day: string; title: string }[]
   profile: PreviewProfile
   /** Recién copiado del otro idioma: el texto aún está sin traducir */
   untranslated: boolean
+  idea: { title: string; angle: string } | null
+  today: string
 }) {
   const router = useRouter()
   const [f, setF] = useState(post)
@@ -43,6 +42,11 @@ export function LinkedinEditor({ post, others, profile, untranslated }: {
   const [pending, startTransition] = useTransition()
   const [translating, setTranslating] = useState(false)
   const [confirm, setConfirm] = useState<"publish" | "delete" | null>(null)
+  const [hint, setHint] = useState("")
+  const [generating, setGenerating] = useState(false)
+  const [previous, setPrevious] = useState<LinkedinPost | null>(null)
+  const [figure, setFigure] = useState<FigureSpec | null>(null)
+  const [suggested, setSuggested] = useState<FigureSpec | null>(null)
   const locked = post.status === "published" || post.status === "publishing"
 
   useEffect(() => {
@@ -81,6 +85,44 @@ export function LinkedinEditor({ post, others, profile, untranslated }: {
       router.refresh()
     })
 
+  // Cambiar de página sin perder lo escrito
+  const go = (href: string) =>
+    startTransition(async () => {
+      if (dirty && !locked) {
+        const saved = await save()
+        if (!saved.ok) return setToast({ ok: false, text: saved.error })
+        setDirty(false)
+      }
+      router.push(href)
+    })
+
+  const generate = async () => {
+    setGenerating(true)
+    setToast(null)
+    try {
+      const res = await fetch("/linkedin/generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: post.id, lang: f.lang, ideaKey: f.idea_key, hint, current: f.body, day: f.when.slice(0, 10) }),
+      })
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok || !data.body) return setToast({ ok: false, text: data.error ?? "No se pudo generar" })
+      setPrevious(f)
+      setSuggested(data.diagram ?? null)
+      const confirmNote = data.confirm?.length ? `Por confirmar:\n${data.confirm.map((c: string) => `- ${c}`).join("\n")}` : ""
+      set({
+        title: f.title || data.title,
+        body: data.body,
+        // Las notas de una versión anterior ya no aplican; las tuyas se conservan
+        notes: [f.notes.split("Por confirmar:")[0].trim(), confirmNote].filter(Boolean).join("\n\n"),
+      })
+    } catch {
+      setToast({ ok: false, text: "No se pudo conectar" })
+    } finally {
+      setGenerating(false)
+    }
+  }
+
   const translate = async () => {
     setTranslating(true)
     try {
@@ -106,15 +148,27 @@ export function LinkedinEditor({ post, others, profile, untranslated }: {
   const sameDay = day ? others.filter((o) => o.day === day) : []
   const weekend = day ? [0, 6].includes(new Date(`${day}T00:00:00Z`).getUTCDay()) : false
   const style = reviewStyle(f.body)
+  const toConfirm = f.notes.includes("Por confirmar:") ? f.notes.split("Por confirmar:")[1].trim() : ""
+  const dayHref = (target: string) => {
+    const there = others.find((o) => o.day === target)
+    return there ? `/linkedin/${there.id}` : target >= today ? `/linkedin/nuevo?d=${target}` : ""
+  }
+  const prevHref = day ? dayHref(addDays(day, -1)) : ""
+  const nextHref = day ? dayHref(addDays(day, 1)) : ""
 
   return (
     <div>
       <div className="sticky top-0 z-20 -mx-6 mb-6 border-b border-border bg-background/85 px-6 py-3 backdrop-blur-md">
         <div className="flex flex-wrap items-center gap-3">
-          <p className="min-w-0 truncate text-sm text-muted-foreground">
-            <Link href="/linkedin" className="hover:text-primary">LinkedIn posts</Link> /{" "}
-            <span className="font-semibold text-foreground">{f.title || "(sin título)"}</span>
-          </p>
+          <Button variant="outline" size="sm" className="text-xs" disabled={pending} onClick={() => go(`/linkedin?m=${(day || today).slice(0, 7)}`)}>
+            <ArrowLeft className="mr-1.5 h-3.5 w-3.5" /> Atrás
+          </Button>
+          <Button variant="outline" size="sm" disabled={pending || !prevHref} aria-label="Día anterior" title="Día anterior" onClick={() => go(prevHref)}>
+            <ChevronLeft className="h-4 w-4" />
+          </Button>
+          <Button variant="outline" size="sm" className="text-xs" disabled={pending || !nextHref} onClick={() => go(nextHref)}>
+            Día siguiente <ChevronRight className="ml-1 h-3.5 w-3.5" />
+          </Button>
           <Badge variant="outline" className="text-[10px]">{STATUS_LABEL[post.status]}</Badge>
           <div className="ml-auto flex flex-wrap items-center gap-2">
             <span className={`text-xs ${dirty ? "text-yellow-500" : "text-muted-foreground"}`}>
@@ -181,6 +235,11 @@ export function LinkedinEditor({ post, others, profile, untranslated }: {
             <div className="sm:col-span-2">
               <label htmlFor="li-when" className={labelClass}>Fecha y hora (Lima)</label>
               <input id="li-when" type="datetime-local" value={f.when} onChange={(e) => set({ when: e.target.value })} className={inputClass} />
+              {day && !locked && (
+                <button type="button" onClick={() => set({ when: `${addDays(day, 1)}${f.when.slice(10)}` })} className="mt-1.5 text-xs text-primary hover:underline">
+                  Mover este post al día siguiente
+                </button>
+              )}
             </div>
           </div>
 
@@ -197,6 +256,28 @@ export function LinkedinEditor({ post, others, profile, untranslated }: {
               {weekend && <p>Es fin de semana: suele haber menos público profesional.</p>}
               {sameDay.map((o, i) => <p key={i} className="text-yellow-600 dark:text-yellow-400">Ese día ya tienes «{o.title || "sin título"}».</p>)}
               {!occasions.length && !weekend && !sameDay.length && <p>Día normal, sin fechas especiales.</p>}
+            </div>
+          )}
+
+          {!locked && (
+            <div className="space-y-3 rounded-xl border border-primary/40 bg-primary/5 p-4">
+              {idea && <p className="text-xs text-muted-foreground"><strong className="text-foreground">{idea.title}.</strong> {idea.angle}</p>}
+              <label htmlFor="li-hint" className={labelClass}>{f.body.trim() ? "Qué cambiarías (opcional)" : idea ? "Algo tuyo para la historia (opcional)" : "Qué pasó"}</label>
+              <textarea id="li-hint" rows={3} value={hint} onChange={(e) => setHint(e.target.value)} maxLength={3000}
+                placeholder={f.body.trim() ? "Más corto, empieza por el error, quita el final…" : "Dónde estabas, qué esperabas, qué salió raro, quién te dijo qué…"}
+                className={`${inputClass} resize-y`} />
+              <div className="flex flex-wrap items-center gap-2">
+                <Button type="button" size="sm" disabled={generating || pending || (!idea && !hint.trim() && !f.body.trim())} onClick={generate}>
+                  {generating ? <Loader2 className="mr-1.5 h-4 w-4 animate-spin" /> : <Sparkles className="mr-1.5 h-4 w-4" />}
+                  {generating ? "Escribiendo…" : f.body.trim() ? "Reescribir con IA" : "Generar con IA"}
+                </Button>
+                {previous && !generating && (
+                  <Button type="button" variant="outline" size="sm" className="text-xs" onClick={() => { set({ title: previous.title, body: previous.body, notes: previous.notes }); setPrevious(null) }}>
+                    <Undo2 className="mr-1.5 h-3.5 w-3.5" /> Volver al texto anterior
+                  </Button>
+                )}
+              </div>
+              {toConfirm && <p className="whitespace-pre-line text-xs text-yellow-700 dark:text-yellow-400"><strong>Confirma antes de publicar:</strong>{"\n"}{toConfirm}</p>}
             </div>
           )}
 
@@ -255,6 +336,12 @@ export function LinkedinEditor({ post, others, profile, untranslated }: {
                   Agregar imagen
                 </Button>
               )}
+              {!locked && f.images.length < MAX_IMAGES && (
+                <Button type="button" variant="outline" size="sm" className="ml-2 text-xs"
+                  onClick={() => setFigure(suggested ?? { title: f.title, steps: [{ t: "Primer paso", d: "" }, { t: "Segundo paso", d: "" }] })}>
+                  <Workflow className="mr-1.5 h-3.5 w-3.5" /> {suggested ? "Diagrama sugerido" : "Crear diagrama"}
+                </Button>
+              )}
             </div>
           </div>
 
@@ -281,6 +368,14 @@ export function LinkedinEditor({ post, others, profile, untranslated }: {
           </div>
         </div>
       </div>
+
+      {figure && (
+        <LinkedinFigure
+          initial={figure}
+          onClose={() => setFigure(null)}
+          onDone={(url, alt) => { set({ images: [...f.images.filter((i) => i.url), { url, alt }] }); setFigure(null) }}
+        />
+      )}
 
       <Dialog open={confirm !== null} onOpenChange={(o) => !o && setConfirm(null)}>
         <DialogContent>

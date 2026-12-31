@@ -161,6 +161,8 @@ CREATE TABLE IF NOT EXISTS linkedin_posts (
   id            bigserial PRIMARY KEY,
   lang          text NOT NULL DEFAULT 'es' CHECK (lang IN ('en', 'es')),
   topic         text NOT NULL DEFAULT 'oficio',
+  -- Tema del banco (lib/linkedin/ideas.ts) del que salió: así no se vuelve a proponer
+  idea_key      text NOT NULL DEFAULT '',
   title         text NOT NULL DEFAULT '',
   body          text NOT NULL DEFAULT '',
   -- [{ "url": "/uploads/x.webp", "alt": "..." }]

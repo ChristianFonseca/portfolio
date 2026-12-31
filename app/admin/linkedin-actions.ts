@@ -5,6 +5,7 @@ import { sql } from "@/lib/db"
 import { requireAdminRole } from "@/lib/auth"
 import { logAudit } from "@/lib/activity"
 import { saveAccount } from "@/lib/linkedin/client"
+import { findIdea, ideaImage } from "@/lib/linkedin/sources"
 import { publishClaimed } from "@/lib/linkedin/scheduler"
 import { MAX_CHARS, MAX_IMAGES, TOPICS, type PostImage } from "@/lib/linkedin/types"
 
@@ -35,12 +36,16 @@ async function run<T extends object>(name: string, fn: (actor: string) => Promis
   }
 }
 
-export async function createLinkedinPost(input: { lang: "en" | "es"; when?: string }): Promise<LiResult<{ id: number }>> {
+export async function createLinkedinPost(input: { when?: string; ideaKey?: string }): Promise<LiResult<{ id: number }>> {
   return run<{ id: number }>("createLinkedinPost", async (actor) => {
-    const lang = input.lang === "en" ? "en" : "es"
+    const idea = input.ideaKey ? await findIdea(input.ideaKey) : undefined
+    const image = idea ? await ideaImage(idea) : ""
     const when = input.when && WHEN.test(input.when) ? input.when : ""
     const [row] = await sql<{ id: number }[]>`
-      insert into linkedin_posts (lang, scheduled_at) values (${lang}, ${toTs(when)}) returning id::int
+      insert into linkedin_posts (lang, topic, title, idea_key, images, scheduled_at)
+      values (${idea?.lang ?? "es"}, ${idea?.topic ?? "oficio"}, ${idea?.title ?? ""}, ${idea?.key ?? ""},
+              ${sql.json(image ? [{ url: image, alt: "" }] : [])}, ${toTs(when)})
+      returning id::int
     `
     void logAudit({ actor, action: "linkedin.create", target: String(row.id) })
     return { ok: true, id: row.id }
@@ -118,8 +123,8 @@ export async function publishLinkedinNow(id: number): Promise<LiResult> {
 export async function duplicateLinkedinPost(id: number): Promise<LiResult<{ id: number }>> {
   return run<{ id: number }>("duplicateLinkedinPost", async (actor) => {
     const [row] = await sql<{ id: number }[]>`
-      insert into linkedin_posts (lang, topic, title, body, images, notes)
-      select case lang when 'es' then 'en' else 'es' end, topic, title, body, images, notes
+      insert into linkedin_posts (lang, topic, idea_key, title, body, images, notes)
+      select case lang when 'es' then 'en' else 'es' end, topic, idea_key, title, body, images, notes
       from linkedin_posts where id = ${id} returning id::int
     `
     if (!row) return { ok: false, error: "Post no encontrado" }

@@ -10,6 +10,7 @@ export interface LinkedinPost {
   id: number
   lang: PostLang
   topic: string
+  idea_key: string
   title: string
   body: string
   images: PostImage[]

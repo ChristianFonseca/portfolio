@@ -24,7 +24,7 @@ export default async function LinkedinPage({ searchParams }: { searchParams: Pro
   let posts: LinkedinPost[] | null = null
   try {
     posts = await sql<LinkedinPost[]>`
-      select id::int, lang, topic, title, body, images, notes, status, linkedin_urn, error,
+      select id::int, lang, topic, idea_key, title, body, images, notes, status, linkedin_urn, error,
              coalesce(to_char(scheduled_at at time zone 'America/Lima', 'YYYY-MM-DD"T"HH24:MI'), '') as when,
              coalesce(to_char(published_at at time zone 'America/Lima', 'YYYY-MM-DD"T"HH24:MI'), '') as published
       from linkedin_posts order by coalesce(published_at, scheduled_at) nulls last, id

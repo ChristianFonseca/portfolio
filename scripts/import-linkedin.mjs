@@ -15,8 +15,8 @@ const drafts = JSON.parse(readFileSync(file, "utf8"))
 const sql = postgres(DATABASE_URL, { max: 1, connect_timeout: 10 })
 for (const d of drafts) {
   const r = await sql`
-    insert into linkedin_posts (import_key, lang, topic, title, body, images, notes, scheduled_at)
-    values (${d.key}, ${d.lang}, ${d.topic}, ${d.title}, ${d.body}, ${sql.json(d.images ?? [])},
+    insert into linkedin_posts (import_key, idea_key, lang, topic, title, body, images, notes, scheduled_at)
+    values (${d.key}, ${d.idea ?? ""}, ${d.lang}, ${d.topic}, ${d.title}, ${d.body}, ${sql.json(d.images ?? [])},
             ${d.notes ?? ""}, ${d.when ? `${d.when}:00-05:00` : null})
     on conflict (import_key) do nothing returning id
   `

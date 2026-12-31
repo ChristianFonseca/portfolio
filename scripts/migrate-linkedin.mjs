@@ -14,6 +14,7 @@ await sql`
     id            bigserial PRIMARY KEY,
     lang          text NOT NULL DEFAULT 'es' CHECK (lang IN ('en', 'es')),
     topic         text NOT NULL DEFAULT 'oficio',
+    idea_key      text NOT NULL DEFAULT '',
     title         text NOT NULL DEFAULT '',
     body          text NOT NULL DEFAULT '',
     images        jsonb NOT NULL DEFAULT '[]'::jsonb,
@@ -30,6 +31,7 @@ await sql`
     updated_at    timestamptz NOT NULL DEFAULT now()
   )
 `
+await sql`ALTER TABLE linkedin_posts ADD COLUMN IF NOT EXISTS idea_key text NOT NULL DEFAULT ''`
 await sql`CREATE INDEX IF NOT EXISTS linkedin_posts_due_idx ON linkedin_posts (scheduled_at) WHERE status = 'scheduled'`
 await sql.end()
 console.log("tabla linkedin_posts: OK")

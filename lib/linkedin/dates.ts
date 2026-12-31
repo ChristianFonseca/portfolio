@@ -104,3 +104,9 @@ export function occasionsOn(date: string): Occasion[] {
 
 /** Hoy en Lima, YYYY-MM-DD */
 export const todayLima = () => new Date(Date.now() - 5 * 3_600_000).toISOString().slice(0, 10)
+
+export const addDays = (day: string, n: number) =>
+  new Date(Date.parse(`${day}T00:00:00Z`) + n * 86_400_000).toISOString().slice(0, 10)
+
+export const longDate = (day: string) =>
+  new Intl.DateTimeFormat("es", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(`${day}T00:00:00Z`))
