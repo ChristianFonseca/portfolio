@@ -154,3 +154,29 @@ CREATE TABLE IF NOT EXISTS admin_audit (
 CREATE INDEX IF NOT EXISTS admin_audit_ts_idx ON admin_audit (ts DESC);
 CREATE INDEX IF NOT EXISTS admin_audit_actor_ts_idx ON admin_audit (actor, ts DESC);
 CREATE INDEX IF NOT EXISTS admin_audit_action_ts_idx ON admin_audit (action, ts DESC);
+
+-- Posts de LinkedIn (módulo del admin). Un post = un idioma; el servidor publica los
+-- 'scheduled' cuando llega su hora (lib/linkedin/scheduler.ts).
+CREATE TABLE IF NOT EXISTS linkedin_posts (
+  id            bigserial PRIMARY KEY,
+  lang          text NOT NULL DEFAULT 'es' CHECK (lang IN ('en', 'es')),
+  topic         text NOT NULL DEFAULT 'oficio',
+  title         text NOT NULL DEFAULT '',
+  body          text NOT NULL DEFAULT '',
+  -- [{ "url": "/uploads/x.webp", "alt": "..." }]
+  images        jsonb NOT NULL DEFAULT '[]'::jsonb,
+  notes         text NOT NULL DEFAULT '',
+  status        text NOT NULL DEFAULT 'draft'
+                CHECK (status IN ('draft', 'scheduled', 'publishing', 'published', 'failed')),
+  scheduled_at  timestamptz,
+  claimed_at    timestamptz,
+  published_at  timestamptz,
+  linkedin_urn  text NOT NULL DEFAULT '',
+  error         text NOT NULL DEFAULT '',
+  -- Clave del importador de borradores: reimportar no duplica
+  import_key    text UNIQUE,
+  created_at    timestamptz NOT NULL DEFAULT now(),
+  updated_at    timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE INDEX IF NOT EXISTS linkedin_posts_due_idx ON linkedin_posts (scheduled_at) WHERE status = 'scheduled';
