@@ -1,11 +1,11 @@
-import { readFile } from "fs/promises"
+import { open, readFile } from "fs/promises"
 import path from "path"
 import sharp from "sharp"
 import { sql } from "@/lib/db"
 import { getSetting, setSetting } from "@/lib/settings"
 import { seal, unseal } from "./crypto"
 import { toCommentary } from "./commentary"
-import type { PostImage } from "./types"
+import { isVideo, type PostImage } from "./types"
 
 // Cliente mínimo de la API oficial. Docs: learn.microsoft.com/linkedin
 // Cada versión vive al menos un año; se puede subir con LINKEDIN_VERSION sin tocar código.
@@ -102,6 +102,96 @@ async function fail(step: string, res: Response): Promise<never> {
   throw new Error(`${step}: LinkedIn respondió ${res.status}. ${detail}`)
 }
 
+type Headers = Record<string, string>
+
+async function uploadImage(url: string, owner: string, headers: Headers): Promise<string> {
+  const file = await loadImageAsJpeg(url)
+  const init = await fetch("https://api.linkedin.com/rest/images?action=initializeUpload", {
+    method: "POST",
+    headers,
+    body: JSON.stringify({ initializeUploadRequest: { owner } }),
+    signal: AbortSignal.timeout(30_000),
+  })
+  if (!init.ok) await fail("Subir imagen", init)
+  const { value } = (await init.json()) as { value: { uploadUrl: string; image: string } }
+  const put = await fetch(value.uploadUrl, {
+    method: "PUT",
+    headers: { Authorization: headers.Authorization, "Content-Type": "application/octet-stream" },
+    body: new Uint8Array(file),
+    signal: AbortSignal.timeout(60_000),
+  })
+  if (!put.ok) await fail("Subir imagen", put)
+  return value.image
+}
+
+const VIDEO_WAIT_MS = 15 * 60_000
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
+
+// Se sube por partes, se cierra la subida y se espera a que LinkedIn termine de procesarlo.
+async function uploadVideo(url: string, owner: string, headers: Headers): Promise<string> {
+  const deadline = Date.now() + VIDEO_WAIT_MS
+  const path = localImagePath(url)
+  if (!path) throw new Error(`Video no permitido: ${url}`)
+  const fh = await open(path, "r").catch(() => {
+    throw new Error(`No encuentro el video ${url} en este servidor`)
+  })
+  let video: string
+  try {
+    const { size } = await fh.stat()
+    const init = await fetch("https://api.linkedin.com/rest/videos?action=initializeUpload", {
+      method: "POST",
+      headers,
+      body: JSON.stringify({ initializeUploadRequest: { owner, fileSizeBytes: size, uploadCaptions: false, uploadThumbnail: false } }),
+      signal: AbortSignal.timeout(30_000),
+    })
+    if (!init.ok) await fail("Subir video", init)
+    const { value } = (await init.json()) as {
+      value: { video: string; uploadToken?: string; uploadInstructions: { firstByte: number; lastByte: number; uploadUrl: string }[] }
+    }
+    video = value.video
+    const parts: string[] = []
+    for (const p of value.uploadInstructions) {
+      if (Date.now() > deadline) throw new Error("El video tardó demasiado en subir. No se publicó nada.")
+      const chunk = new Uint8Array(p.lastByte - p.firstByte + 1)
+      await fh.read(chunk, 0, chunk.length, p.firstByte)
+      // La URL ya viene firmada: la documentación no manda el token aquí
+      const put = await fetch(p.uploadUrl, {
+        method: "PUT",
+        headers: { "Content-Type": "application/octet-stream" },
+        body: chunk,
+        signal: AbortSignal.timeout(120_000),
+      })
+      if (!put.ok) await fail("Subir video", put)
+      parts.push(put.headers.get("etag") ?? "")
+    }
+    const end = await fetch("https://api.linkedin.com/rest/videos?action=finalizeUpload", {
+      method: "POST",
+      headers,
+      body: JSON.stringify({ finalizeUploadRequest: { video, uploadToken: value.uploadToken ?? "", uploadedPartIds: parts } }),
+      signal: AbortSignal.timeout(30_000),
+    })
+    if (!end.ok) await fail("Subir video", end)
+  } finally {
+    await fh.close()
+  }
+
+  while (Date.now() < deadline) {
+    await sleep(5_000)
+    const res = await fetch(`https://api.linkedin.com/rest/videos/${encodeURIComponent(video)}`, { headers, signal: AbortSignal.timeout(30_000) }).catch(() => null)
+    // La documentación no aclara si un perfil personal puede consultar el estado: si lo niega,
+    // se le da un minuto y se intenta publicar.
+    if (res && (res.status === 401 || res.status === 403)) {
+      await sleep(60_000)
+      return video
+    }
+    if (!res?.ok) continue
+    const { status, processingFailureReason } = (await res.json()) as { status: string; processingFailureReason?: string }
+    if (status === "AVAILABLE") return video
+    if (status === "PROCESSING_FAILED") throw new Error(`LinkedIn no pudo procesar el video. ${processingFailureReason ?? ""}`.trim())
+  }
+  throw new Error("LinkedIn tardó demasiado en procesar el video. No se publicó nada.")
+}
+
 export async function publishToLinkedin(post: { body: string; images: PostImage[] }): Promise<string> {
   const account = await getAccount()
   if (!account) throw new Error("La cuenta de LinkedIn no está conectada")
@@ -117,30 +207,12 @@ export async function publishToLinkedin(post: { body: string; images: PostImage[
     "X-Restli-Protocol-Version": "2.0.0",
   }
 
-  // Primero se leen todas: si falta una, no se sube nada.
-  const files = await Promise.all(post.images.map((i) => loadImageAsJpeg(i.url)))
-  const media: { id: string; altText: string }[] = []
-  for (const [i, file] of files.entries()) {
-    const init = await fetch("https://api.linkedin.com/rest/images?action=initializeUpload", {
-      method: "POST",
-      headers,
-      body: JSON.stringify({ initializeUploadRequest: { owner: author } }),
-      signal: AbortSignal.timeout(30_000),
-    })
-    if (!init.ok) await fail("Subir imagen", init)
-    const { value } = (await init.json()) as { value: { uploadUrl: string; image: string } }
-    const put = await fetch(value.uploadUrl, {
-      method: "PUT",
-      headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/octet-stream" },
-      body: new Uint8Array(file),
-      signal: AbortSignal.timeout(60_000),
-    })
-    if (!put.ok) await fail("Subir imagen", put)
-    media.push({ id: value.image, altText: post.images[i].alt.slice(0, 4000) })
-  }
-
-  const content =
-    media.length === 0 ? undefined : media.length === 1 ? { media: media[0] } : { multiImage: { images: media } }
+  const file = post.images[0]
+  const content = !file
+    ? undefined
+    : isVideo(file.url)
+      ? { media: { id: await uploadVideo(file.url, author, headers), ...(file.alt.trim() ? { title: file.alt.trim().slice(0, 200) } : {}) } }
+      : { media: { id: await uploadImage(file.url, author, headers), altText: file.alt.slice(0, 4000) } }
 
   let res: Response
   try {

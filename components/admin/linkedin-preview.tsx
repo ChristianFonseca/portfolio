@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react"
 import { Globe2, MessageSquareText, Monitor, Moon, MoreHorizontal, Repeat2, Send, Smartphone, Sun, ThumbsUp } from "lucide-react"
-import type { PostImage } from "@/lib/linkedin/types"
+import { isVideo, type PostImage } from "@/lib/linkedin/types"
 
 export interface PreviewProfile {
   name: string
@@ -10,7 +10,7 @@ export interface PreviewProfile {
   photo: string
 }
 
-// Reproduce la tarjeta del feed: ancho, tipografía, corte con «…más» y cuadrícula de fotos.
+// Reproduce la tarjeta del feed: ancho, tipografía, corte con «…más» y la foto o el video.
 // Es una aproximación: LinkedIn puede cambiar su diseño.
 export function LinkedinPreview({ profile, body, images, lang }: {
   profile: PreviewProfile
@@ -36,7 +36,7 @@ export function LinkedinPreview({ profile, body, images, lang }: {
     ? { more: "…más", time: "Ahora", actions: ["Recomendar", "Comentar", "Compartir", "Enviar"] }
     : { more: "…more", time: "Now", actions: ["Like", "Comment", "Repost", "Send"] }
   const icons = [ThumbsUp, MessageSquareText, Repeat2, Send]
-  const shown = images.filter((i) => i.url)
+  const media = images.find((i) => i.url)
   const toggle = "rounded-md border border-border p-1.5 text-muted-foreground hover:text-foreground"
 
   return (
@@ -94,23 +94,10 @@ export function LinkedinPreview({ profile, body, images, lang }: {
             )}
           </div>
 
-          {shown.length > 0 && (
-            <div className={`grid gap-0.5 ${shown.length > 1 ? "grid-cols-2" : ""}`}>
-              {shown.slice(0, 4).map((img, i) => (
-                <div
-                  key={i}
-                  className={`relative overflow-hidden ${shown.length === 3 && i === 0 ? "col-span-2" : ""}`}
-                  style={shown.length > 1 ? { aspectRatio: shown.length === 3 && i === 0 ? "2" : "1" } : undefined}
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={img.url} alt={img.alt} className={shown.length > 1 ? "h-full w-full object-cover" : "block w-full"} />
-                  {i === 3 && shown.length > 4 && (
-                    <span className="absolute inset-0 flex items-center justify-center bg-black/50 text-2xl text-white">+{shown.length - 4}</span>
-                  )}
-                </div>
-              ))}
-            </div>
-          )}
+          {media && (isVideo(media.url)
+            ? <video key={media.url} src={media.url} controls autoPlay loop muted playsInline aria-label={media.alt || "Video del post"} className="block max-h-[640px] w-full bg-black" />
+            // eslint-disable-next-line @next/next/no-img-element
+            : <img src={media.url} alt={media.alt} className="block w-full" />)}
 
           <div className="mx-4 flex justify-between py-1" style={{ borderTop: `1px solid ${c.line}` }}>
             {icons.map((Icon, i) => (

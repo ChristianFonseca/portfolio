@@ -92,7 +92,7 @@ export async function GET() {
 
   try {
     const assets = await sql<{ filename: string; original_name: string; width: number | null; height: number | null }[]>`
-      select filename, original_name, width, height from assets order by created_at desc limit 100
+      select filename, original_name, width, height from assets where mime like 'image/%' order by created_at desc limit 100
     `
     return NextResponse.json({
       assets: assets.map((a) => ({ ...a, url: `/uploads/${a.filename}` })),

@@ -2,12 +2,12 @@
 
 import { useEffect, useState, useTransition } from "react"
 import { useRouter } from "next/navigation"
-import { AlertTriangle, ArrowLeft, CalendarDays, Check, ChevronLeft, ChevronRight, Copy, ExternalLink, Languages, Loader2, Sparkles, Trash2, Undo2, Workflow, X } from "lucide-react"
+import { AlertTriangle, ArrowLeft, CalendarDays, Check, ChevronLeft, ChevronRight, Copy, ExternalLink, Languages, Loader2, Sparkles, Trash2, Undo2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
-import { ImageField } from "@/components/admin/image-field"
 import { LinkedinFigure, type FigureSpec } from "@/components/admin/linkedin-figure"
+import { LinkedinMedia } from "@/components/admin/linkedin-media"
 import { LinkedinPreview, type PreviewProfile } from "@/components/admin/linkedin-preview"
 import {
   deleteLinkedinPost,
@@ -20,7 +20,7 @@ import {
 } from "@/app/admin/linkedin-actions"
 import { addDays, longDate, occasionsOn } from "@/lib/linkedin/dates"
 import { reviewStyle } from "@/lib/linkedin/style"
-import { MAX_CHARS, MAX_IMAGES, STATUS_LABEL, TOPICS, postUrl, type LinkedinPost } from "@/lib/linkedin/types"
+import { MAX_CHARS, STATUS_LABEL, TOPICS, isVideo, postUrl, type LinkedinPost } from "@/lib/linkedin/types"
 
 const inputClass =
   "w-full px-3 py-2 rounded-lg bg-background/50 border border-border text-sm text-foreground placeholder:text-muted-foreground/60 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all disabled:opacity-60"
@@ -61,6 +61,13 @@ export function LinkedinEditor({ post, others, profile, untranslated, idea, toda
     window.addEventListener("beforeunload", warn)
     return () => window.removeEventListener("beforeunload", warn)
   }, [dirty])
+
+  // Un video sigue publicándose en el servidor: se refresca hasta que termine
+  useEffect(() => {
+    if (post.status !== "publishing") return
+    const t = setInterval(() => router.refresh(), 10_000)
+    return () => clearInterval(t)
+  }, [post.status, router])
 
   const set = (patch: Partial<LinkedinPost>) => {
     setF((prev) => ({ ...prev, ...patch }))
@@ -262,10 +269,11 @@ export function LinkedinEditor({ post, others, profile, untranslated, idea, toda
           {!locked && (
             <div className="space-y-3 rounded-xl border border-primary/40 bg-primary/5 p-4">
               {idea && <p className="text-xs text-muted-foreground"><strong className="text-foreground">{idea.title}.</strong> {idea.angle}</p>}
-              <label htmlFor="li-hint" className={labelClass}>{f.body.trim() ? "Qué cambiarías (opcional)" : idea ? "Algo tuyo para la historia (opcional)" : "Qué pasó"}</label>
-              <textarea id="li-hint" rows={3} value={hint} onChange={(e) => setHint(e.target.value)} maxLength={3000}
-                placeholder={f.body.trim() ? "Más corto, empieza por el error, quita el final…" : "Dónde estabas, qué esperabas, qué salió raro, quién te dijo qué…"}
+              <label htmlFor="li-hint" className={labelClass}>{f.body.trim() ? "Cuéntalo a tu manera o di qué cambiarías" : "Cuéntalo a tu manera, como en un audio"}</label>
+              <textarea id="li-hint" rows={4} value={hint} onChange={(e) => setHint(e.target.value)} maxLength={3000}
+                placeholder={f.body.trim() ? "Escríbelo rápido y sin cuidar la ortografía, o pide un cambio: más corto, quita el final…" : "Qué te pasaba, qué te molestaba, por qué lo hiciste y cómo quedó. Rápido y sin cuidar la ortografía."}
                 className={`${inputClass} resize-y`} />
+              {!hint.trim() && <p className="text-xs text-muted-foreground">Con dos o tres líneas tuyas usa tus palabras. Si lo dejas vacío, solo tiene los datos y sonará menos a ti.</p>}
               <div className="flex flex-wrap items-center gap-2">
                 <Button type="button" size="sm" disabled={generating || pending || (!idea && !hint.trim() && !f.body.trim())} onClick={generate}>
                   {generating ? <Loader2 className="mr-1.5 h-4 w-4 animate-spin" /> : <Sparkles className="mr-1.5 h-4 w-4" />}
@@ -312,37 +320,14 @@ export function LinkedinEditor({ post, others, profile, untranslated, idea, toda
           </div>
 
           <div>
-            <p className={labelClass}>Imágenes</p>
-            <div className="space-y-4">
-              {f.images.map((img, i) => (
-                <div key={i} className="space-y-2 rounded-lg border border-border p-3">
-                  <ImageField value={img.url} onChange={(url) => set({ images: f.images.map((x, j) => (j === i ? { ...x, url } : x)) })} />
-                  <div className="flex gap-2">
-                    <input
-                      aria-label="Descripción de la imagen"
-                      placeholder="Describe la imagen (accesibilidad)"
-                      value={img.alt}
-                      onChange={(e) => set({ images: f.images.map((x, j) => (j === i ? { ...x, alt: e.target.value } : x)) })}
-                      className={inputClass}
-                    />
-                    <Button type="button" variant="outline" size="sm" aria-label="Quitar imagen" onClick={() => set({ images: f.images.filter((_, j) => j !== i) })}>
-                      <X className="h-4 w-4" />
-                    </Button>
-                  </div>
-                </div>
-              ))}
-              {!locked && f.images.length < MAX_IMAGES && (
-                <Button type="button" variant="outline" size="sm" className="text-xs" onClick={() => set({ images: [...f.images, { url: "", alt: "" }] })}>
-                  Agregar imagen
-                </Button>
-              )}
-              {!locked && f.images.length < MAX_IMAGES && (
-                <Button type="button" variant="outline" size="sm" className="ml-2 text-xs"
-                  onClick={() => setFigure(suggested ?? { title: f.title, steps: [{ t: "Primer paso", d: "" }, { t: "Segundo paso", d: "" }] })}>
-                  <Workflow className="mr-1.5 h-3.5 w-3.5" /> {suggested ? "Diagrama sugerido" : "Crear diagrama"}
-                </Button>
-              )}
-            </div>
+            <p className={labelClass}>Foto o video (uno por post)</p>
+            <LinkedinMedia
+              value={f.images[0]}
+              locked={locked}
+              onChange={(m) => set({ images: m ? [m] : [] })}
+              diagramLabel={suggested ? "Diagrama sugerido" : "Crear diagrama"}
+              onDiagram={() => setFigure(suggested ?? { title: f.title, steps: [{ t: "Primer paso", d: "" }, { t: "Segundo paso", d: "" }] })}
+            />
           </div>
 
           <div>
@@ -373,7 +358,7 @@ export function LinkedinEditor({ post, others, profile, untranslated, idea, toda
         <LinkedinFigure
           initial={figure}
           onClose={() => setFigure(null)}
-          onDone={(url, alt) => { set({ images: [...f.images.filter((i) => i.url), { url, alt }] }); setFigure(null) }}
+          onDone={(url, alt) => { set({ images: [{ url, alt }] }); setFigure(null) }}
         />
       )}
 
@@ -394,7 +379,7 @@ export function LinkedinEditor({ post, others, profile, untranslated, idea, toda
             <Button size="sm" disabled={pending} onClick={() => {
               const what = confirm
               setConfirm(null)
-              if (what === "publish") act(() => publishLinkedinNow(post.id), "Publicado en LinkedIn")
+              if (what === "publish") act(() => publishLinkedinNow(post.id), isVideo(f.images[0]?.url ?? "") ? "Subiendo el video a LinkedIn. Tarda unos minutos; esta página se actualiza sola." : "Publicado en LinkedIn")
               else startTransition(async () => {
                 const r = await deleteLinkedinPost(post.id)
                 if (r.ok) router.push("/linkedin")

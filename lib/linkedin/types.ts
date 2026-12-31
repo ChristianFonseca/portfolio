@@ -1,8 +1,10 @@
 export type PostLang = "en" | "es"
 export type PostStatus = "draft" | "scheduled" | "publishing" | "published" | "failed"
 
+/** Foto o video (.mp4) del post */
 export interface PostImage {
   url: string
+  /** Texto alternativo de la foto, o título del video */
   alt: string
 }
 
@@ -41,6 +43,12 @@ export const STATUS_LABEL: Record<PostStatus, string> = {
 
 // Tope de caracteres de LinkedIn para un post.
 export const MAX_CHARS = 3000
-export const MAX_IMAGES = 9
+// Una foto o un video por post
+export const MAX_MEDIA = 1
+export const isVideo = (url: string) => /\.mp4$/i.test(url.split("?")[0])
+// LinkedIn documenta de 75 KB a 500 MB; aquí se corta antes para no llenar el disco del VPS.
+export const MIN_VIDEO_BYTES = 75 * 1024
+export const MAX_VIDEO_BYTES = 200 * 1024 * 1024
+export const VIDEO_CHUNK_BYTES = 4 * 1024 * 1024
 
 export const postUrl = (urn: string) => `https://www.linkedin.com/feed/update/${urn}/`

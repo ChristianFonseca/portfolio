@@ -7,7 +7,7 @@ import { logAudit } from "@/lib/activity"
 import { saveAccount } from "@/lib/linkedin/client"
 import { findIdea, ideaImage } from "@/lib/linkedin/sources"
 import { publishClaimed } from "@/lib/linkedin/scheduler"
-import { MAX_CHARS, MAX_IMAGES, TOPICS, type PostImage } from "@/lib/linkedin/types"
+import { MAX_CHARS, MAX_MEDIA, TOPICS, isVideo, type PostImage } from "@/lib/linkedin/types"
 
 export type LiResult<T = object> = ({ ok: true } & T) | { ok: false; error: string }
 
@@ -17,7 +17,7 @@ const fieldsSchema = z.object({
   topic: z.string().refine((t) => t in TOPICS, "tema desconocido"),
   title: z.string().trim().max(200),
   body: z.string().max(MAX_CHARS, `máximo ${MAX_CHARS} caracteres`),
-  images: z.array(z.object({ url: z.string().min(1).max(300), alt: z.string().max(1000) })).max(MAX_IMAGES),
+  images: z.array(z.object({ url: z.string().min(1).max(300), alt: z.string().max(1000) })).max(MAX_MEDIA, "solo una foto o un video"),
   notes: z.string().max(5000),
   when: z.string().refine((w) => w === "" || WHEN.test(w), "fecha inválida"),
 })
@@ -105,14 +105,21 @@ export async function unscheduleLinkedinPost(id: number): Promise<LiResult> {
   })
 }
 
-export async function publishLinkedinNow(id: number): Promise<LiResult> {
-  return run("publishLinkedinNow", async (actor) => {
+export async function publishLinkedinNow(id: number): Promise<LiResult<{ background?: boolean }>> {
+  return run<{ background?: boolean }>("publishLinkedinNow", async (actor) => {
     const [post] = await sql<{ id: number; title: string; body: string; images: PostImage[] }[]>`
       update linkedin_posts set status = 'publishing', claimed_at = now()
       where id = ${id} and status in ('draft', 'scheduled', 'failed') and btrim(body) <> ''
       returning id::int, title, body, images
     `
     if (!post) return { ok: false, error: "Está vacío, ya se publicó o se está publicando" }
+    if (post.images[0] && isVideo(post.images[0].url)) {
+      // Subir y procesar un video tarda minutos: sigue en el servidor y la página se va refrescando
+      void publishClaimed(post)
+        .then((r) => logAudit({ actor, action: "linkedin.publish", target: String(id), ok: r.ok }))
+        .catch((error) => console.error("publishLinkedinNow:", error))
+      return { ok: true, background: true }
+    }
     const result = await publishClaimed(post)
     void logAudit({ actor, action: "linkedin.publish", target: String(id), ok: result.ok })
     return result.ok ? { ok: true } : result

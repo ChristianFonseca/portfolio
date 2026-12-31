@@ -3,11 +3,11 @@
 import { useTransition } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { ChevronLeft, ChevronRight, ImageIcon, Plus } from "lucide-react"
+import { ChevronLeft, ChevronRight, Film, ImageIcon, Plus } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { disconnectLinkedin } from "@/app/admin/linkedin-actions"
 import { addDays, type Occasion } from "@/lib/linkedin/dates"
-import { STATUS_LABEL, TOPICS, type LinkedinPost, type PostStatus } from "@/lib/linkedin/types"
+import { STATUS_LABEL, TOPICS, isVideo, type LinkedinPost, type PostStatus } from "@/lib/linkedin/types"
 
 const TONE: Record<PostStatus, string> = {
   draft: "border-border bg-card text-foreground",
@@ -136,7 +136,7 @@ export function LinkedinBoard({ posts, month, today, occasions, account, configu
             <Link href={`/linkedin/${p.id}`} className="flex flex-wrap items-center gap-3 px-4 py-3 text-sm hover:bg-card/60">
               <span className={`rounded-full border px-2 py-0.5 text-[10px] ${TONE[p.status]}`}>{STATUS_LABEL[p.status]}</span>
               <span className="min-w-0 flex-1 truncate">{label(p)}</span>
-              {p.images.length > 0 && <ImageIcon className="h-3.5 w-3.5 text-muted-foreground" />}
+              {p.images[0] && (isVideo(p.images[0].url) ? <Film className="h-3.5 w-3.5 text-muted-foreground" /> : <ImageIcon className="h-3.5 w-3.5 text-muted-foreground" />)}
               <span className="text-xs text-muted-foreground">{TOPICS[p.topic] ?? p.topic} · {p.lang.toUpperCase()} · {(p.published || p.when).replace("T", " ") || "sin fecha"}</span>
             </Link>
           </li>

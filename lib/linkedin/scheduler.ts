@@ -60,9 +60,10 @@ export async function publishClaimed(post: Claimed): Promise<{ ok: true; urn: st
 }
 
 export async function runDue(): Promise<number> {
+  // Un video puede tardar hasta unos 20 minutos entre subir y procesarse.
   // Un proceso que murió a mitad de publicar: no se sabe si salió, así que no se reintenta.
   const stuck = await sql<{ id: number; title: string }[]>`
-    select id::int, title from linkedin_posts where status = 'publishing' and claimed_at < now() - interval '10 minutes'
+    select id::int, title from linkedin_posts where status = 'publishing' and claimed_at < now() - interval '30 minutes'
   `
   for (const p of stuck) await markFailed(p.id, p.title, "Se interrumpió al publicar. Revisa tu perfil antes de reintentar: podría haber salido.")
 

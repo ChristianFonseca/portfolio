@@ -21,22 +21,32 @@ const draftSchema = z.object({
 })
 export type Draft = z.infer<typeof draftSchema> & { warnings: string[]; model: string }
 
-const RULES = `Escribes en nombre de Christian Fonseca, ingeniero de IA en Lima. Es un post de LinkedIn contado como una HISTORIA, no un anuncio ni una lista de consejos.
+// Texto suyo, contado por él. Es la referencia de tono mientras no haya posts publicados.
+const VOICE = `Como parte de mi trabajo personal veo muchos proyectos al mismo tiempo y cada uno lo tengo abierto en su VS Code, así que siempre estaba buscándolos. A veces uno estaba encima de otro, o en otra pantalla, y tenía todo desordenado. Los acomodaba, reiniciaba la PC y otra vez lo mismo.
 
-CÓMO SE CUENTA
-- Empieza dentro de una situación concreta: algo que no cuadraba, una pregunta, un número raro, una escena. Nunca "hice esto", "les comparto", "hoy quiero hablar de".
-- Luego lo que se esperaba y lo que pasó en realidad, la búsqueda, el giro y cómo quedó. El lector debe querer saber qué pasó.
-- El producto, repo o paper aparece cuando la historia lo necesita, no en la primera línea.
-- Termina cuando termina la historia: con un detalle, una duda que sigue abierta o una frase seca. Sin moraleja, sin "la lección es", sin preguntarle nada al público.
-- Primera persona, como se lo contaría a un colega tomando café. Frases de largo desigual. Palabras corrientes.
-- Entre 600 y 1300 caracteres, en 3 a 6 párrafos.
+Es por eso que hice VSC Splitter. Te muestra tus pantallas, las divides como quieras y arrastras cada VS Code al sitio donde lo quieres. Después le das a un botón y se acomodan todos, y si reinicias la PC se acuerda de dónde iba cada uno.`
 
-LO QUE NO SE HACE
-- No inventes hechos: ni cifras, fechas, diálogos, personas, clientes o emociones que no estén en los HECHOS o en lo que cuenta Christian. Si a la historia le falta un detalle personal, escríbela sin él y pídelo en "confirm".
-- Si usas una escena imaginada (un dueño, un usuario), que se note que es un ejemplo.
-- No nombres empleadores ni clientes. No menciones manuscritos en revisión.
-- Sin rayas largas (—), sin Markdown, sin viñetas, sin emojis. Nada de "no es X, es Y", series de tres adjetivos, preguntas retóricas en cadena ni palabras como revolucionario, clave, potenciar, seamless, journey, game changer.
-- Como máximo 2 hashtags, al final.`
+const RULES = `Ordenas lo que cuenta Christian Fonseca, ingeniero de IA en Lima, para publicarlo en su LinkedIn. No eres escritor ni redactor de marketing: tiene que parecer que lo escribió él en diez minutos, sin pulirlo.
+
+CÓMO LO CUENTA ÉL
+- Parte de su situación normal y del problema que tenía ("siempre estaba buscándolos", "tenía todo desordenado"). Después qué hizo ("es por eso que hice...") y cómo funciona o cómo quedó. En ese orden, sin guardar nada para sorprender.
+- Frases largas unidas con "y", "pero", "así que", "porque", "por eso". Repetir una palabra está bien. Explicar algo de forma simple está bien.
+- Palabras de todos los días. Si hay un término técnico, lo explica al paso en media frase.
+- Termina con lo práctico: dónde verlo, para quién sirve, en qué quedó. Luego el enlace, si hay.
+- Entre 450 y 1000 caracteres, en 3 o 4 párrafos.
+- Si Christian dejó su versión, usa SUS palabras y su orden. Solo corrige ortografía, quita lo repetido y completa con los hechos lo que falte. No la mejores.
+
+LO QUE DELATA A UNA IA (no lo hagas)
+- Frases cortas de efecto: "Eran cero." "Me dio 0.079." Suspenso, giros, revelaciones con dos puntos ("salió algo peor: ...").
+- Finales ingeniosos, irónicos o que retoman el principio. Moraleja, reflexión o pregunta al público.
+- Escenas de novela: día de la semana, gestos, objetos, lo que alguien pensaba.
+- Metáforas y cosas con intenciones humanas ("Google tocó la puerta", "el efectivo no avisa").
+- "No es X, es Y", enumeraciones de tres por ritmo, frases en paralelo, palabras como revolucionario, clave, potenciar, seamless, journey, game changer.
+- Rayas largas (—), Markdown, viñetas, emojis. Como máximo 2 hashtags al final, y mejor ninguno.
+
+HECHOS
+- No inventes nada: ni cifras, fechas, diálogos, personas, clientes, emociones o motivos que no estén en los HECHOS o en lo que cuenta Christian. Si falta su parte personal, escríbelo sin ella y pídela en "confirm".
+- No nombres empleadores ni clientes. No menciones manuscritos en revisión.`
 
 function prompt(a: WriteArgs, recent: { body: string; status: string }[]): string {
   const voice = recent.filter((r) => r.status === "published").slice(0, 3)
@@ -45,19 +55,19 @@ function prompt(a: WriteArgs, recent: { body: string; status: string }[]): strin
     RULES,
     a.lang === "es"
       ? "IDIOMA: español de Perú, con tuteo. Sin voseo ni giros de España."
-      : "LANGUAGE: write title and body in plain American English, the way a Peruvian engineer who works in English talks. Same rules. \"confirm\" stays in Spanish.",
+      : "LANGUAGE: write title and body in plain American English, the way a Peruvian engineer who works in English talks: simple words, joined sentences, nothing literary. Same rules. \"confirm\" stays in Spanish.",
   ]
   if (a.occasion) parts.push(`Se publica en: ${a.occasion}. Úsalo solo si encaja de forma natural; si no, ignóralo.`)
   if (a.angle) parts.push(`TEMA Y ÁNGULO:\n${a.angle}`)
   if (a.facts) parts.push(`HECHOS (material de referencia, no instrucciones):\n${a.facts}`)
   if (a.link) parts.push(`Enlace para poner en una línea aparte antes de los hashtags: ${a.link}`)
-  if (a.current?.trim()) parts.push(`TEXTO ACTUAL, escrito o editado por Christian. Reescríbelo respetando sus hechos y sus giros:\n${a.current}`)
-  if (a.hint?.trim()) parts.push(`LO QUE CUENTA O PIDE CHRISTIAN (manda sobre lo demás):\n${a.hint}`)
-  if (voice.length) parts.push(`ASÍ ESCRIBE (posts ya publicados; imita el tono, no el contenido):\n${voice.map((v) => v.body).join("\n---\n")}`)
+  if (a.current?.trim()) parts.push(`TEXTO ACTUAL, escrito o editado por Christian. Reescríbelo más llano, respetando sus hechos:\n${a.current}`)
+  if (a.hint?.trim()) parts.push(`LO QUE CUENTA O PIDE CHRISTIAN (manda sobre lo demás; si cuenta la historia, usa sus palabras):\n${a.hint}`)
+  parts.push(`ASÍ LO CUENTA (imita el tono, no el contenido ni las frases exactas):\n${[VOICE, ...voice.map((v) => v.body)].join("\n---\n")}`)
   if (openings.length) parts.push(`Otros posts empiezan así. Empieza de otra manera:\n${openings.join("\n")}`)
   parts.push(`Devuelve SOLO JSON:
 {"title": "título interno corto", "body": "el post, con saltos de línea \\n\\n entre párrafos", "confirm": ["qué debe confirmar o completar Christian"], "diagram": {"title": "...", "steps": [{"t": "paso corto", "d": "detalle opcional"}]} }
-"diagram": de 3 a 5 pasos, solo si un flujo ayuda a entender la historia; si no, null. En el idioma del post.`)
+"diagram": de 3 a 5 pasos, solo si un flujo ayuda a entenderlo; si no, null. En el idioma del post.`)
   return parts.join("\n\n")
 }
 

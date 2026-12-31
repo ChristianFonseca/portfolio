@@ -34,6 +34,14 @@ export function reviewStyle(body: string): string[] {
   if (tags > 3) out.push(`${tags} hashtags: deja 3 como máximo`)
   const bullets = text.split("\n").filter((l) => /^\s*([-•*✓→▪]|\d+[.)]|\p{Extended_Pictographic})\s/u.test(l)).length
   if (bullets > 4) out.push(`${bullets} viñetas: cuéntalo en frases`)
+  // Frases cortadas y remates: lo que más delata un texto pulido por una IA
+  const prose = text.replace(/https?:\/\/\S+/g, "").replace(/(^|\s)#[\p{L}\p{N}_]+/gu, "").trim()
+  const sentences = prose.split(/(?<=[.!?…])\s+/).map((x) => x.trim()).filter(Boolean)
+  const words = (x: string) => x.split(/\s+/).length
+  const clipped = sentences.filter((x) => words(x) <= 5)
+  if (clipped.length >= 3) out.push(`${clipped.length} frases muy cortas («${clipped[0]}»): únelas con «y», «pero» o «porque»`)
+  const last = sentences.at(-1) ?? ""
+  if (sentences.length > 4 && words(last) <= 9 && /[.!?…]$/.test(last)) out.push(`Termina con un remate («${last}»): cierra con algo práctico o quítalo`)
   const paras = text.split(/\n\s*\n/)
   const short = paras.filter((p) => p.trim().split(/\s+/).length <= 6 && !p.trim().startsWith("#")).length
   if (paras.length >= 6 && short / paras.length > 0.4) out.push("Muchas líneas sueltas y cortas: junta ideas en párrafos")
