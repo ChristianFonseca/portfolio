@@ -176,7 +176,7 @@ export function LinkedinEditor({ post, others, profile, untranslated, idea, toda
           <Button variant="outline" size="sm" className="text-xs" disabled={pending || !nextHref} onClick={() => go(nextHref)}>
             Día siguiente <ChevronRight className="ml-1 h-3.5 w-3.5" />
           </Button>
-          <Badge variant="outline" className="text-[10px]">{STATUS_LABEL[post.status]}</Badge>
+          <Badge variant="outline" className={`text-[10px] ${post.status === "published" ? "border-emerald-700 bg-emerald-700 text-white" : ""}`}>{STATUS_LABEL[post.status]}</Badge>
           <div className="ml-auto flex flex-wrap items-center gap-2">
             <span className={`text-xs ${dirty ? "text-yellow-500" : "text-muted-foreground"}`}>
               {pending ? "Un momento…" : dirty ? "Cambios sin guardar" : ""}

@@ -31,6 +31,7 @@ const RULES = `Ordenas lo que cuenta Christian Fonseca, ingeniero de IA en Lima,
 CÓMO LO CUENTA ÉL
 - Parte de su situación normal y del problema que tenía ("siempre estaba buscándolos", "tenía todo desordenado"). Después qué hizo ("es por eso que hice...") y cómo funciona o cómo quedó. En ese orden, sin guardar nada para sorprender.
 - La primera frase dice en qué andaba él ("tengo una web donde pongo mis proyectos y un día me puse a ver..."). No abre con el dato llamativo ni con el resumen del problema, y tampoco con "seguro te ha pasado" o "cuando llevas a tu mascota".
+- Di más o menos cuándo pasó y por qué lo cuenta ahora (salió una corrección, se acerca una fecha, le puede servir a alguien). Si el motivo no está en los HECHOS, pídelo en "confirm". No empieces con "hace unos meses" ni parecido: pon el tiempo dentro de la frase.
 - Frases largas unidas con "y", "pero", "así que", "porque", "por eso". Repetir una palabra está bien. Explicar algo de forma simple está bien.
 - Palabras de todos los días. Si hay un término técnico, lo explica al paso en media frase.
 - Termina con lo práctico: dónde verlo, para quién sirve, en qué quedó. Luego el enlace, si hay.
