@@ -3,7 +3,7 @@
 import { useTransition } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { ChevronLeft, ChevronRight, Film, ImageIcon, Plus } from "lucide-react"
+import { Check, ChevronLeft, ChevronRight, Film, ImageIcon, Plus } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { disconnectLinkedin } from "@/app/admin/linkedin-actions"
 import { addDays, type Occasion } from "@/lib/linkedin/dates"
@@ -13,7 +13,7 @@ const TONE: Record<PostStatus, string> = {
   draft: "border-border bg-card text-foreground",
   scheduled: "border-primary/50 bg-primary/15 text-foreground",
   publishing: "border-yellow-500/50 bg-yellow-500/15 text-foreground",
-  published: "border-emerald-500/50 bg-emerald-500/15 text-foreground",
+  published: "border-emerald-700 bg-emerald-700 font-medium text-white",
   failed: "border-red-500/50 bg-red-500/15 text-foreground",
 }
 const WEEKDAYS = ["lun", "mar", "mié", "jue", "vie", "sáb", "dom"]
@@ -115,7 +115,10 @@ export function LinkedinBoard({ posts, month, today, occasions, account, configu
                 ))}
                 {posts.filter((p) => dayOf(p) === d).map((p) => (
                   <Link key={p.id} href={`/linkedin/${p.id}`} className={`block rounded-md border px-1.5 py-1 text-[11px] leading-tight hover:border-primary ${TONE[p.status]}`}>
-                    <span className="text-muted-foreground">{(p.published || p.when).slice(11)} {p.lang.toUpperCase()}</span>
+                    <span className={`flex items-center gap-1 ${p.status === "published" ? "text-white" : "text-muted-foreground"}`}>
+                      {p.status === "published" && <Check className="h-3 w-3" aria-label="Publicado" />}
+                      {(p.published || p.when).slice(11)} {p.lang.toUpperCase()}
+                    </span>
                     <span className="line-clamp-2">{label(p)}</span>
                   </Link>
                 ))}
@@ -125,6 +128,7 @@ export function LinkedinBoard({ posts, month, today, occasions, account, configu
         </div>
       </div>
       <p className="text-xs text-muted-foreground">
+        <span className="rounded bg-emerald-700 px-1.5 py-0.5 text-white">Verde</span>: ya publicado.{" "}
         <span className="text-red-600 dark:text-red-400">Rojo</span>: feriado, menos público.{" "}
         <span className="text-sky-700 dark:text-sky-400">Azul</span>: fecha que puede dar tema.
       </p>
@@ -133,7 +137,7 @@ export function LinkedinBoard({ posts, month, today, occasions, account, configu
         {posts.length === 0 && <li className="p-6 text-center text-sm text-muted-foreground">Aún no hay posts.</li>}
         {posts.map((p) => (
           <li key={p.id}>
-            <Link href={`/linkedin/${p.id}`} className="flex flex-wrap items-center gap-3 px-4 py-3 text-sm hover:bg-card/60">
+            <Link href={`/linkedin/${p.id}`} className={`flex flex-wrap items-center gap-3 px-4 py-3 text-sm ${p.status === "published" ? "bg-emerald-500/10 hover:bg-emerald-500/20" : "hover:bg-card/60"}`}>
               <span className={`rounded-full border px-2 py-0.5 text-[10px] ${TONE[p.status]}`}>{STATUS_LABEL[p.status]}</span>
               <span className="min-w-0 flex-1 truncate">{label(p)}</span>
               {p.images[0] && (isVideo(p.images[0].url) ? <Film className="h-3.5 w-3.5 text-muted-foreground" /> : <ImageIcon className="h-3.5 w-3.5 text-muted-foreground" />)}
